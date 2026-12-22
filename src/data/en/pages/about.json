@@ -1,0 +1,32 @@
+{
+  "seo": {
+    "title": "About the studio",
+    "description": "Flora is a flower studio in Szczecin. Meet the team that makes every bouquet by hand, buys from growers twice a week and states the price upfront."
+  },
+  "label": "About",
+  "heroImage": {
+    "alt": "Florist arranging flowers at the studio table",
+    "note": "Eight years in Jagiellońska Street"
+  },
+  "tagline": "About the studio",
+  "title": "Small studio, one florist from start to finish.",
+  "lead": "Flora Pracownia Kwiatów makes bouquets for birthdays, love, sympathy, weddings and offices. We are a small team in Szczecin, and each bouquet is made by hand.",
+  "sections": [
+    {
+      "heading": "Who we are",
+      "body": "We are a team of three florists and a courier who knows every street in Szczecin. We started eight years ago with a small shop and a long list of regular customers, and we still make every bouquet ourselves."
+    },
+    {
+      "heading": "How we buy and make",
+      "body": "We buy from growers twice a week and choose the flowers in person. We do not keep bouquets in a cooler for weeks: what you order is made on the day it is delivered."
+    },
+    {
+      "heading": "What we promise",
+      "body": "You know the price before you pay. If an order cannot be delivered in the window you chose, we call you first and offer a different time or a replacement arrangement."
+    }
+  ],
+  "cta": {
+    "label": "Order flowers",
+    "href": "/contact/"
+  }
+}

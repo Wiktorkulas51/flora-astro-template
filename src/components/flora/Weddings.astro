@@ -1,0 +1,245 @@
+---
+// Śluby i wydarzenia: pakiety jako cennik w wierszach, pod nimi duże zdjęcie sali, na które
+// nachodzi karta zapytania. Odbitka łuku wychodzi ponad górną krawędź zdjęcia.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { noOrphans } from '@/utils/typography';
+import FloraForm from './FloraForm.astro';
+
+interface Props {
+  showHead?: boolean;
+}
+
+const { showHead = true } = Astro.props;
+const locale = getLocale(Astro);
+const { weddings: w } = getContent(locale);
+const [hall, table, arch] = w.gallery;
+---
+
+<section class="f-section fwed" id="weddings">
+  <div class="f-wrap">
+    {showHead && (
+      <div class="fwed__head">
+        <h2 class="f-h2">{noOrphans(w.title)}</h2>
+        <p class="f-lead">{noOrphans(w.description)}</p>
+      </div>
+    )}
+
+    <ul class="fwed__packages">
+      {w.packages.map((item) => (
+        <li>
+          <p class="fwed__pname">{item.name}</p>
+          <p class="fwed__pdesc">{item.description}</p>
+          <p class="fwed__pprice f-price">{item.price}</p>
+        </li>
+      ))}
+    </ul>
+
+    <div class="fwed__stage">
+      {hall && (
+        <div class="f-photo fwed__hall">
+          <img src={hall.src} alt={hall.alt} width="1536" height="1024" loading="lazy" />
+        </div>
+      )}
+      {arch && (
+        <figure class="fwed__print fwed__print--arch">
+          <div class="f-photo"><img src={arch.src} alt={arch.alt} width="1122" height="1402" loading="lazy" /></div>
+        </figure>
+      )}
+      {table && (
+        <figure class="fwed__print fwed__print--table">
+          <div class="f-photo"><img src={table.src} alt={table.alt} width="1122" height="1402" loading="lazy" /></div>
+        </figure>
+      )}
+      <div class="fwed__form" id="wedding-quote">
+        <h3 class="f-h3">{w.form.title}</h3>
+        <FloraForm kind="wedding" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .fwed__head {
+    display: grid;
+    gap: 1.1rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .fwed__packages {
+    display: grid;
+    list-style: none;
+    margin: 0 0 3.5rem;
+    padding: 0;
+    border-top: 1px solid var(--flora-line);
+  }
+
+  .fwed__packages li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.3rem 1.5rem;
+    padding: 1.2rem 0;
+    border-bottom: 1px solid var(--flora-line);
+  }
+
+  .fwed__packages p {
+    margin: 0;
+  }
+
+  .fwed__pname {
+    font-family: var(--flora-serif);
+    font-size: 1.45rem;
+    line-height: 1.15;
+  }
+
+  .fwed__pdesc {
+    grid-column: 1;
+    font-size: 0.94rem;
+    line-height: 1.5;
+    color: var(--flora-muted);
+  }
+
+  .fwed__pprice {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+    font-size: 1.3rem;
+    color: var(--flora-rose-deep);
+  }
+
+  .fwed__stage {
+    position: relative;
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .fwed__hall {
+    aspect-ratio: 3 / 2;
+    border-radius: var(--flora-r-plane);
+  }
+
+  .fwed__print {
+    display: none;
+    margin: 0;
+  }
+
+  .fwed__print .f-photo {
+    aspect-ratio: 4 / 5;
+    border: 0.4rem solid var(--flora-paper);
+    border-radius: 1.1rem;
+  }
+
+  .fwed__form {
+    display: grid;
+    gap: 1.2rem;
+    padding: clamp(1.4rem, 3vw, 2.2rem);
+    border-radius: var(--flora-r-card);
+    background: var(--flora-paper);
+    box-shadow: var(--flora-shadow-card);
+  }
+
+  @media (min-width: 48rem) {
+    .fwed__head {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      align-items: end;
+      gap: 3rem;
+    }
+
+    .fwed__packages {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2rem;
+      border-top: 0;
+    }
+
+    .fwed__packages li {
+      grid-template-columns: 1fr;
+      align-content: start;
+      gap: 0.6rem;
+      padding: 1.4rem 0 0;
+      border-bottom: 0;
+      border-top: 1px solid var(--flora-ink);
+    }
+
+    .fwed__pprice {
+      grid-column: 1;
+      grid-row: 2;
+      align-self: start;
+    }
+
+    .fwed__pdesc {
+      grid-row: 3;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .fwed__stage {
+      display: block;
+      min-height: 46rem;
+      padding-top: 3rem;
+    }
+
+    .fwed__hall {
+      width: 72%;
+      aspect-ratio: auto;
+      height: 38rem;
+    }
+
+    .fwed__print {
+      display: block;
+      position: absolute;
+    }
+
+    .fwed__print--arch {
+      left: -1.5rem;
+      top: 0;
+      width: 13rem;
+      transform: rotate(-6deg);
+      z-index: 2;
+    }
+
+    .fwed__print--table {
+      left: 30%;
+      bottom: 0;
+      width: 12rem;
+      transform: rotate(4deg);
+      z-index: 2;
+    }
+
+    .fwed__form {
+      position: absolute;
+      right: 0;
+      top: 6rem;
+      width: min(31rem, 44%);
+      z-index: 3;
+    }
+  }
+
+  /* Pointing at a print picks it up from the hall photo: it straightens, lifts and comes to the front. */
+  .fwed__print {
+    transition: translate 0.6s var(--flora-ease), rotate 0.6s var(--flora-ease);
+  }
+
+  .fwed__print--arch:hover {
+    translate: 0 -0.5rem;
+    rotate: 6deg;
+    z-index: 4;
+  }
+
+  .fwed__print--table:hover {
+    translate: 0 -0.5rem;
+    rotate: -4deg;
+    z-index: 4;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fwed__print {
+      transition: none;
+    }
+
+    .fwed__print--arch:hover,
+    .fwed__print--table:hover {
+      translate: none;
+      rotate: none;
+    }
+  }
+</style>

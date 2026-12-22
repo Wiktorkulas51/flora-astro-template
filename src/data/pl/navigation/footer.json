@@ -1,0 +1,62 @@
+{
+  "about": "Pracownia kwiatów przy ulicy Jagiellońskiej w Szczecinie. Robimy bukiety na urodziny, miłość, kondolencje, śluby i do biur, a w mieście dowozimy je tego samego dnia.",
+  "contactTitle": "Odwiedź lub zadzwoń",
+  "copyrightText": "Wszelkie prawa zastrzeżone.",
+  "attribution": {
+    "label": "Zbudowane przez WebScale",
+    "href": "https://webscale.pl/",
+    "prefix": "Stworzone przez",
+    "linkLabel": "WebScale"
+  },
+  "aria": {
+    "quickNav": "Szybkie linki i dokumenty",
+    "legalDocs": "Dokumenty prawne"
+  },
+  "columns": [
+    {
+      "title": "Okazje",
+      "links": [
+        { "label": "Urodziny", "href": "/occasions/birthday/" },
+        { "label": "Miłość i przeprosiny", "href": "/occasions/love/" },
+        { "label": "Kondolencje", "href": "/occasions/sympathy/" },
+        { "label": "Dla firm", "href": "/#business" }
+      ]
+    },
+    {
+      "title": "Pracownia",
+      "links": [
+        { "label": "O pracowni", "href": "/about/" },
+        { "label": "Śluby i wydarzenia", "href": "/weddings/" },
+        { "label": "Kontakt", "href": "/contact/" }
+      ]
+    },
+    {
+      "title": "Prawne",
+      "links": [
+        { "label": "Polityka prywatności", "href": "/privacy-policy/" },
+        { "label": "Regulamin", "href": "/terms/" },
+        { "label": "Polityka cookies", "href": "/cookies/" }
+      ]
+    }
+  ],
+  "legal": [
+    { "label": "Polityka prywatności", "href": "/privacy-policy/" },
+    { "label": "Regulamin", "href": "/terms/" },
+    { "label": "Polityka cookies", "href": "/cookies/" }
+  ],
+  "newsletter": {
+    "title": "Wiadomości sezonowe",
+    "description": "Krótka wiadomość, gdy przychodzi nowy sezon kwiatów. Dwa razy w roku, bez spamu.",
+    "placeholder": "Twój adres e-mail",
+    "consent": "Zgadzam się na politykę prywatności."
+  },
+  "promo": {
+    "tagline": "Dostawa tego samego dnia",
+    "title": "Zamów do 14:00",
+    "description": "Zamów do 14:00, a dowieziemy dziś, przed 18:00, w każdą dzielnicę Szczecina.",
+    "ctaLabel": "Zamów kwiaty",
+    "ctaHref": "/contact/",
+    "imageSrc": "/images/demo/studio-interior.webp",
+    "imageAlt": "Wnętrze pracowni kwiatów z wiadrami świeżych kwiatów"
+  }
+}

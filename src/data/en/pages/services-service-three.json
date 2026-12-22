@@ -1,0 +1,32 @@
+{
+  "seo": {
+    "title": "Sympathy flowers",
+    "description": "Sympathy and funeral flowers in Szczecin from 99 PLN. Quiet arrangements, a card and delivery to the church or home at the agreed time."
+  },
+  "label": "Sympathy",
+  "heroImage": {
+    "alt": "White lily and carnation bouquet on a grey background",
+    "note": "From 99 PLN, delivery to church or home"
+  },
+  "tagline": "Occasions, sympathy",
+  "title": "Quiet flowers for a difficult day.",
+  "lead": "We help you choose calm arrangements for a funeral, a wake or a family visit, and we deliver them to the church or the home in the time you agree.",
+  "sections": [
+    {
+      "heading": "Calm colours",
+      "body": "White lilies, carnations and mixed white arrangements are the classic choice. If the family asks for something different, we suggest soft pastels."
+    },
+    {
+      "heading": "Delivery to the church",
+      "body": "Tell us the place and the time of the ceremony. We confirm the delivery window by phone so the flowers arrive before the start."
+    },
+    {
+      "heading": "A card, if you wish",
+      "body": "We write a short sympathy card in your words. You can also order the flowers without a card and sign them yourself."
+    }
+  ],
+  "cta": {
+    "label": "Order sympathy flowers",
+    "href": "/contact/"
+  }
+}

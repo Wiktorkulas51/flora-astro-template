@@ -1,0 +1,31 @@
+{
+  "seo": {
+    "title": "Occasions",
+    "description": "Bouquets for birthdays, love and apologies, and sympathy. Clear prices, same-day delivery in Szczecin, and help choosing colour and budget."
+  },
+  "label": "Occasions",
+  "heroImage": {
+    "alt": "Bouquets arranged for different occasions on a studio table"
+  },
+  "tagline": "Occasions",
+  "title": "Bouquets for every occasion, with a clear price.",
+  "lead": "Pick the moment you are buying for. Each occasion has its own bouquets, and our composer helps you choose the colour and the budget.",
+  "sections": [
+    {
+      "heading": "Birthdays",
+      "body": "Bright bouquets from 89 PLN, for a birthday, a name day or a thank-you. Most of them can be delivered on the same day."
+    },
+    {
+      "heading": "Love and apologies",
+      "body": "Roses, peonies and soft spring tulips, from 69 PLN. A short card with your words can go with every bouquet."
+    },
+    {
+      "heading": "Sympathy",
+      "body": "Quiet white arrangements and calm mixed bouquets, from 99 PLN. We help you choose something suitable for the funeral or the family."
+    }
+  ],
+  "cta": {
+    "label": "Build your bouquet",
+    "href": "/#composer"
+  }
+}

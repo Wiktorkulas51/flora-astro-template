@@ -1,0 +1,39 @@
+{
+  "title": "Kwiaty na dziś, układane w Szczecinie.",
+  "description": "Bukiety na urodziny, przeprosiny, pożegnania i do biur. Wybierzesz w kilka minut, a dowieziemy je tego samego dnia w całym mieście.",
+  "primaryCta": {
+    "label": "Zamów bukiet",
+    "href": "/contact/"
+  },
+  "secondaryCta": {
+    "label": "Skomponuj bukiet",
+    "href": "/#composer"
+  },
+  "rating": {
+    "score": "4,9",
+    "label": "średnio z 212 opinii"
+  },
+  "image": {
+    "src": "/images/demo/hero-bouquet-2.webp",
+    "alt": "Bukiet róż, jaskrów i hortensji w szałwiowym papierze przy oknie",
+    "placeholder": "Zdjęcie bukietu, 4:5."
+  },
+  "collage": [
+    {
+      "src": "/images/demo/hero-bouquet-1.webp",
+      "alt": "Kobieta trzyma bukiet róż i eukaliptusa",
+      "placeholder": "Zdjęcie bukietu, 4:5."
+    },
+    {
+      "src": "/images/demo/hero-bouquet-2.webp",
+      "alt": "Bukiet róż, jaskrów i hortensji w szałwiowym papierze przy oknie",
+      "placeholder": "Zdjęcie bukietu, 4:5."
+    },
+    {
+      "src": "/images/demo/hero-bouquet-3.webp",
+      "alt": "Różowe tulipany w szklanym wazonie",
+      "placeholder": "Zdjęcie bukietu, 4:5."
+    }
+  ],
+  "imageNote": "Dostawa dziś: zamów do 14:00, dowieziemy do 18:00"
+}

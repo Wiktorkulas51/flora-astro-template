@@ -1,0 +1,8 @@
+{
+  "title": "Need flowers today?",
+  "description": "Order by 2 PM and we deliver the same day across the city. Call or send the details and we confirm within an hour.",
+  "cta": {
+    "label": "Order flowers",
+    "href": "/contact/"
+  }
+}

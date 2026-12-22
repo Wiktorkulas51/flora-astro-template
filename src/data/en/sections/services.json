@@ -1,0 +1,28 @@
+{
+  "title": "Three occasions we make bouquets for most often.",
+  "description": "Each occasion has its own bouquets, prices and a short guide to choosing. Pick the one that fits your moment.",
+  "link": {
+    "label": "All occasions",
+    "href": "/occasions/"
+  },
+  "items": [
+    {
+      "title": "Birthdays",
+      "description": "Bright bouquets for a birthday, a name day or a thank-you.",
+      "href": "/occasions/birthday/",
+      "image": { "src": "/images/demo/bouquet-05.webp", "alt": "Pastel roses and hydrangeas with a pink ribbon", "placeholder": "Bouquet photo, 4:3." }
+    },
+    {
+      "title": "Love and apologies",
+      "description": "Roses and soft colours for a declaration or a sorry.",
+      "href": "/occasions/love/",
+      "image": { "src": "/images/demo/bouquet-07.webp", "alt": "Wild poppies, cornflowers and daisies in a wicker basket", "placeholder": "Bouquet photo, 4:3." }
+    },
+    {
+      "title": "Sympathy",
+      "description": "Quiet arrangements for a funeral or a difficult day.",
+      "href": "/occasions/sympathy/",
+      "image": { "src": "/images/demo/bouquet-03.webp", "alt": "White lilies for sympathy", "placeholder": "Bouquet photo, 4:3." }
+    }
+  ]
+}

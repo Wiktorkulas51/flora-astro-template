@@ -1,0 +1,23 @@
+{
+  "fullName": "Flora Pracownia Kwiatów",
+  "name": "Flora Pracownia Kwiatów",
+  "branding": {
+    "icon": "leaf",
+    "font": "Spectral",
+    "tagline": "Kwiaty na dziś, z pracowni w Szczecinie.",
+    "logoImage": "/assets/placeholders/logo-placeholder.svg",
+    "favicon": "/favicon.svg",
+    "logoSuffix": "Logo"
+  },
+  "tagline": "Kwiaty na dziś, z pracowni w Szczecinie.",
+  "email": "kontakt@florapracownia.pl",
+  "phone": "+48 91 421 77 35",
+  "address": "ul. Jagiellońska 41",
+  "zipCode": "70-382",
+  "city": "Szczecin",
+  "hours": "Poniedziałek do piątku, 8:00 do 19:00. Sobota, 9:00 do 16:00. Niedziela, 10:00 do 14:00.",
+  "socials": {
+    "instagram": "https://www.instagram.com/florapracownia.szczecin/",
+    "facebook": "https://www.facebook.com/florapracownia.szczecin"
+  }
+}

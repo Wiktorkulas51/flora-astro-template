@@ -1,0 +1,31 @@
+{
+  "seo": {
+    "title": "Okazje",
+    "description": "Bukiety na urodziny, miłość i przeprosiny oraz kondolencje. Jasne ceny, dostawa tego samego dnia w Szczecinie i pomoc w wyborze kolorów oraz budżetu."
+  },
+  "label": "Okazje",
+  "heroImage": {
+    "alt": "Bukiety przygotowane na różne okazje na stole w pracowni"
+  },
+  "tagline": "Okazje",
+  "title": "Bukiety na każdą okazję, z jasną ceną.",
+  "lead": "Wybierz moment, na który kupujesz. Każda okazja ma własne bukiety, a kompozytor pomoże dobrać kolor i budżet.",
+  "sections": [
+    {
+      "heading": "Urodziny",
+      "body": "Wesołe bukiety od 89 zł, na urodziny, imieniny albo podziękowanie. Większość z nich można dowieźć tego samego dnia."
+    },
+    {
+      "heading": "Miłość i przeprosiny",
+      "body": "Róże, piwonie i wiosenne tulipany, od 69 zł. Krótką kartkę z Twoimi słowami dołączamy do każdego bukietu."
+    },
+    {
+      "heading": "Kondolencje",
+      "body": "Spokojne białe kompozycje i stonowane bukiety mieszane, od 99 zł. Pomożemy dobrać coś odpowiedniego na pogrzeb albo dla rodziny."
+    }
+  ],
+  "cta": {
+    "label": "Skomponuj bukiet",
+    "href": "/#composer"
+  }
+}

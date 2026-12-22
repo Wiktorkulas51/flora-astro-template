@@ -1,0 +1,28 @@
+{
+  "title": "Świeże kwiaty w biurze bez przypominania",
+  "description": "Abonament na recepcję, salę konferencyjną albo piętro biura. Ustalamy harmonogram raz, a kwiaty przychodzą na czas.",
+  "plans": [
+    {
+      "name": "Recepcja",
+      "frequency": "Co dwa tygodnie",
+      "price": "240 zł miesięcznie",
+      "description": "Dwie kompozycje w szklanym wazonie dla jednej recepcji."
+    },
+    {
+      "name": "Biuro",
+      "frequency": "Co tydzień",
+      "price": "420 zł miesięcznie",
+      "description": "Tygodniowe kompozycje dla recepcji i jednej sali konferencyjnej."
+    },
+    {
+      "name": "Firma Plus",
+      "frequency": "Co tydzień",
+      "price": "790 zł miesięcznie",
+      "description": "Tygodniowe kwiaty dla całego piętra i sezonowa dekoracja biura."
+    }
+  ],
+  "cta": {
+    "label": "Zapytaj o abonament",
+    "href": "/contact/"
+  }
+}

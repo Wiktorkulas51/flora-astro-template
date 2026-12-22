@@ -1,0 +1,32 @@
+{
+  "seo": {
+    "title": "O pracowni",
+    "description": "Flora to pracownia kwiatów w Szczecinie. Poznaj zespół, który ręcznie robi bukiety, kupuje kwiaty u hodowców i zawsze podaje cenę przed płatnością."
+  },
+  "label": "O pracowni",
+  "heroImage": {
+    "alt": "Florystka układa kwiaty na stole w pracowni",
+    "note": "Osiem lat przy ulicy Jagiellońskiej"
+  },
+  "tagline": "O pracowni",
+  "title": "Mała pracownia, jedna florystka od początku do końca.",
+  "lead": "Flora Pracownia Kwiatów robi bukiety na urodziny, miłość, kondolencje, śluby i do biur. Jesteśmy małym zespołem w Szczecinie, a każdy bukiet powstaje ręcznie.",
+  "sections": [
+    {
+      "heading": "Kim jesteśmy",
+      "body": "Jesteśmy zespołem trzech florystek i kuriera, który zna każdą ulicę Szczecina. Zaczynaliśmy osiem lat temu od małego sklepu i długiej listy stałych klientów, a bukiety wciąż robimy sami."
+    },
+    {
+      "heading": "Jak kupujemy i robimy",
+      "body": "Kupujemy u hodowców dwa razy w tygodniu i wybieramy kwiaty osobiście. Nie trzymamy bukietów w chłodni przez tygodnie: to, co zamówisz, powstaje tego dnia, w którym jedzie do Ciebie."
+    },
+    {
+      "heading": "Co obiecujemy",
+      "body": "Znasz cenę, zanim zapłacisz. Jeśli zamówienia nie da się dowieźć w wybranym oknie, najpierw dzwonimy i proponujemy inną godzinę albo zamiennik."
+    }
+  ],
+  "cta": {
+    "label": "Zamów kwiaty",
+    "href": "/contact/"
+  }
+}

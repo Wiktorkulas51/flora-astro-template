@@ -1,0 +1,8 @@
+{
+  "title": "Potrzebujesz kwiatów na dziś?",
+  "description": "Zamów do 14:00, a dowieziemy tego samego dnia w całym mieście. Zadzwoń lub wyślij szczegóły, a potwierdzimy w ciągu godziny.",
+  "cta": {
+    "label": "Zamów kwiaty",
+    "href": "/contact/"
+  }
+}

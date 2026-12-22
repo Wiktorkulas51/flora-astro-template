@@ -1,0 +1,39 @@
+{
+  "title": "Flowers for today, arranged in Szczecin.",
+  "description": "Bouquets for birthdays, apologies, farewells and offices. Choose in a few minutes and we deliver the same day across the city.",
+  "primaryCta": {
+    "label": "Order a bouquet",
+    "href": "/contact/"
+  },
+  "secondaryCta": {
+    "label": "Build your bouquet",
+    "href": "/#composer"
+  },
+  "rating": {
+    "score": "4.9",
+    "label": "average from 212 reviews"
+  },
+  "image": {
+    "src": "/images/demo/hero-bouquet-2.webp",
+    "alt": "Roses, ranunculus and hydrangeas in sage wrapping by a window",
+    "placeholder": "Bouquet photo, 4:5."
+  },
+  "collage": [
+    {
+      "src": "/images/demo/hero-bouquet-1.webp",
+      "alt": "A woman holding a bouquet of roses and eucalyptus",
+      "placeholder": "Bouquet photo, 4:5."
+    },
+    {
+      "src": "/images/demo/hero-bouquet-2.webp",
+      "alt": "Roses, ranunculus and hydrangeas in sage wrapping by a window",
+      "placeholder": "Bouquet photo, 4:5."
+    },
+    {
+      "src": "/images/demo/hero-bouquet-3.webp",
+      "alt": "Pink tulips in a glass vase",
+      "placeholder": "Bouquet photo, 4:5."
+    }
+  ],
+  "imageNote": "Same-day delivery: order by 2 PM, delivered by 6 PM"
+}

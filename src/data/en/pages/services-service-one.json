@@ -1,0 +1,32 @@
+{
+  "seo": {
+    "title": "Birthday bouquets",
+    "description": "Birthday bouquets in Szczecin from 89 PLN. Order by 2 PM and we deliver the same day before 6 PM, with a card and your chosen delivery window."
+  },
+  "label": "Birthdays",
+  "heroImage": {
+    "alt": "Yellow gerbera and sunflower bouquet for a birthday",
+    "note": "From 89 PLN, same-day delivery"
+  },
+  "tagline": "Occasions, birthdays",
+  "title": "Birthday bouquets that arrive on the day.",
+  "lead": "Bright colours, a card with your words and a delivery window you choose. Most birthday bouquets are in stock, so you can order them today.",
+  "sections": [
+    {
+      "heading": "Choose the mood",
+      "body": "Sunny yellow for a cheerful day, pastel peonies for a calm celebration, or a wildflower basket for someone who loves the countryside."
+    },
+    {
+      "heading": "Delivery on the day",
+      "body": "Order by 2 PM and the bouquet reaches the door before 6 PM in the centre, west or east of Szczecin. You see the delivery price before you pay."
+    },
+    {
+      "heading": "Card and wishes",
+      "body": "Write your message in the order form and the florist adds a card. If you want the bouquet to be a surprise, leave the phone number of the person receiving it."
+    }
+  ],
+  "cta": {
+    "label": "Order a birthday bouquet",
+    "href": "/contact/"
+  }
+}

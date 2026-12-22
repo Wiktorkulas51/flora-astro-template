@@ -1,0 +1,16 @@
+{
+  "title": "Bukiet dnia: Różowy mix",
+  "description": "Jeden bukiet robimy każdego ranka na świeżo. Gdy się wyprzeda, kolejny powstaje następnego dnia.",
+  "name": "Różowy mix",
+  "flowers": "Różowe róże, eukaliptus, drakiew",
+  "price": "139 zł",
+  "availableUntil": "Dostępny dziś do 16:00",
+  "image": {
+    "src": "/images/demo/bouquet-07.webp",
+    "alt": "Bukiet różowych róż i goździków z eukaliptusem"
+  },
+  "cta": {
+    "label": "Zamów ten bukiet",
+    "href": "/contact/"
+  }
+}

@@ -1,0 +1,29 @@
+---
+import Layout from '@layouts/Layout.astro';
+import PageHead from '@components/flora/PageHead.astro';
+import InfoColumns from '@components/flora/InfoColumns.astro';
+import Delivery from '@components/flora/Delivery.astro';
+import Reviews from '@components/flora/Reviews.astro';
+import OrderBlock from '@components/flora/OrderBlock.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+
+const locale = getLocale(Astro);
+const { aboutPage: page } = getContent(locale);
+const alt = page.heroImage?.alt ?? page.title;
+---
+
+<Layout title={page.seo.title} description={page.seo.description} footerJoined>
+  <PageHead
+    title={page.title}
+    lead={page.lead}
+    crumbs={[{ label: page.label }]}
+    photos={[{ src: '/images/demo/florist.webp', alt }, { src: '/images/demo/hero-bouquet-3.webp', alt: '' }]}
+    note={page.heroImage?.note}
+    cta={page.cta}
+  />
+  <InfoColumns sections={page.sections} photo={{ src: '/images/demo/studio-interior.webp', alt: '' }} />
+  <Delivery />
+  <Reviews />
+  <OrderBlock />
+</Layout>

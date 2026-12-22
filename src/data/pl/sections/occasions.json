@@ -1,0 +1,34 @@
+{
+  "title": "Na jaką okazję szukasz kwiatów?",
+  "description": "Wybierz moment, na który kupujesz. Każdy bukiet ma jasną cenę, a my mówimy, kiedy można go dowieźć.",
+  "items": [
+    {
+      "title": "Urodziny",
+      "description": "Wesołe bukiety na urodziny, imieniny albo podziękowanie.",
+      "price": "od 89 zł",
+      "href": "/occasions/birthday/",
+      "image": { "src": "/images/demo/bouquet-01.webp", "alt": "Bukiet żółtych gerber i róż z białymi drobnymi kwiatami w papierze kraft" }
+    },
+    {
+      "title": "Miłość i przeprosiny",
+      "description": "Róże i delikatne kolory na wyznanie albo przeprosiny.",
+      "price": "od 69 zł",
+      "href": "/occasions/love/",
+      "image": { "src": "/images/demo/bouquet-02.webp", "alt": "Czerwone róże przewiązane kremową wstążką" }
+    },
+    {
+      "title": "Kondolencje",
+      "description": "Spokojne kompozycje na pogrzeb albo trudny dzień, z kartką, jeśli chcesz.",
+      "price": "od 99 zł",
+      "href": "/occasions/sympathy/",
+      "image": { "src": "/images/demo/bouquet-03.webp", "alt": "Biały bukiet z lilii i goździków na szarym tle" }
+    },
+    {
+      "title": "Dla firm",
+      "description": "Kwiaty na recepcję albo do biura, dostarczane według harmonogramu, który wybierzesz.",
+      "price": "od 240 zł miesięcznie",
+      "href": "/#business",
+      "image": { "src": "/images/demo/bouquet-04.webp", "alt": "Kompozycja w szklanym wazonie na białym biurku recepcji" }
+    }
+  ]
+}

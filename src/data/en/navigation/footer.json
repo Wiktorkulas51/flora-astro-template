@@ -1,0 +1,62 @@
+{
+  "about": "A flower studio on Jagiellońska Street in Szczecin. We make bouquets for birthdays, love, sympathy, weddings and offices, and deliver them across the city the same day.",
+  "contactTitle": "Visit or call",
+  "copyrightText": "All rights reserved.",
+  "attribution": {
+    "label": "Built by WebScale",
+    "href": "https://webscale.pl/",
+    "prefix": "Created by",
+    "linkLabel": "WebScale"
+  },
+  "aria": {
+    "quickNav": "Quick links and documents",
+    "legalDocs": "Legal documents"
+  },
+  "columns": [
+    {
+      "title": "Occasions",
+      "links": [
+        { "label": "Birthdays", "href": "/occasions/birthday/" },
+        { "label": "Love and apologies", "href": "/occasions/love/" },
+        { "label": "Sympathy", "href": "/occasions/sympathy/" },
+        { "label": "For business", "href": "/#business" }
+      ]
+    },
+    {
+      "title": "Studio",
+      "links": [
+        { "label": "About the studio", "href": "/about/" },
+        { "label": "Weddings and events", "href": "/weddings/" },
+        { "label": "Contact", "href": "/contact/" }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        { "label": "Privacy Policy", "href": "/privacy-policy/" },
+        { "label": "Terms of Service", "href": "/terms/" },
+        { "label": "Cookies", "href": "/cookies/" }
+      ]
+    }
+  ],
+  "legal": [
+    { "label": "Privacy Policy", "href": "/privacy-policy/" },
+    { "label": "Terms of Service", "href": "/terms/" },
+    { "label": "Cookies", "href": "/cookies/" }
+  ],
+  "newsletter": {
+    "title": "Seasonal news",
+    "description": "A short note when a new season of flowers arrives. Twice a year, no spam.",
+    "placeholder": "Your email address",
+    "consent": "I agree to the privacy policy."
+  },
+  "promo": {
+    "tagline": "Same-day delivery",
+    "title": "Order before 2 PM",
+    "description": "Order by 2 PM and we deliver the same day, before 6 PM, anywhere in the city.",
+    "ctaLabel": "Order flowers",
+    "ctaHref": "/contact/",
+    "imageSrc": "/images/demo/studio-interior.webp",
+    "imageAlt": "Inside the flower studio with buckets of fresh flowers"
+  }
+}

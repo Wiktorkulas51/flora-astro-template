@@ -1,0 +1,25 @@
+{
+  "title": "Wedding flowers, from ceremony to table",
+  "description": "We decorate the ceremony hall, the arch and the tables in the colours you choose. Send us the date and the venue and we reply with a quote within two working days.",
+  "packages": [
+    { "name": "Ceremony", "price": "from 1,200 PLN", "description": "Arch or aisle flowers and bouquets for the couple and the witnesses." },
+    { "name": "Ceremony and table", "price": "from 2,400 PLN", "description": "Everything from the ceremony plus centrepieces for the wedding table." },
+    { "name": "Full decoration", "price": "from 3,800 PLN", "description": "The hall, the ceremony, the table and a bouquet for every guest table." }
+  ],
+  "gallery": [
+    { "src": "/images/demo/wedding-hall.webp", "alt": "Wedding hall decorated with flowers in a Polish manor" },
+    { "src": "/images/demo/wedding-table.webp", "alt": "Wedding table with low vases and candles" },
+    { "src": "/images/demo/wedding-arch.webp", "alt": "Wedding arch of flowers in a garden" }
+  ],
+  "form": {
+    "title": "Ask for a wedding quote",
+    "submitLabel": "Send the quote request",
+    "fields": [
+      { "name": "date", "label": "Wedding date", "type": "date", "required": true, "placeholder": "" },
+      { "name": "venue", "label": "Venue", "type": "text", "required": true, "placeholder": "Hall or church" },
+      { "name": "guests", "label": "Number of guests", "type": "number", "required": true, "placeholder": "80" },
+      { "name": "budget", "label": "Budget for flowers", "type": "text", "required": false, "placeholder": "For example 3,000 PLN" },
+      { "name": "message", "label": "Your ideas", "type": "textarea", "required": false, "placeholder": "Colours, style, the flowers you love." }
+    ]
+  }
+}

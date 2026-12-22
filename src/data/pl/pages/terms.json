@@ -1,0 +1,36 @@
+{
+  "seo": {
+    "title": "Regulamin",
+    "description": "Zasady zamawiania, płatności, dostawy i zwrotów w pracowni kwiatów Flora w Szczecinie. Sprawdź, kiedy zamówienie jest potwierdzone i kiedy można je anulować."
+  },
+  "label": "Regulamin",
+  "tagline": "Prawne",
+  "title": "Regulamin.",
+  "lead": "Ten regulamin dotyczy zamówień złożonych na stronie, telefonicznie lub w pracowni.",
+  "sections": [
+    {
+      "heading": "Zamówienia i potwierdzenie",
+      "body": "Zamówienie jest potwierdzone, gdy oddzwonimy albo napiszemy i potwierdzimy bukiet, cenę oraz okno dostawy. Do tego czasu zamówienie jest tylko zapytaniem."
+    },
+    {
+      "heading": "Płatności i ceny",
+      "body": "Ceny zawierają podatek VAT. Płatność dokonywana jest kartą albo przelewem przed dostawą, chyba że w abonamencie dla firm ustalimy inaczej."
+    },
+    {
+      "heading": "Dostawa",
+      "body": "Okna dostawy podajemy w przedziale godzin. Jeśli nie dotrzymamy okna, najpierw dzwonimy. Odbiorca nieobecny w domu może odebrać bukiet od sąsiada tylko wtedy, gdy zgodzisz się na to w zamówieniu."
+    },
+    {
+      "heading": "Anulowanie i zwroty",
+      "body": "Zamówienie można anulować bezpłatnie do godziny 18:00 dnia poprzedzającego dostawę. Świeżych kwiatów po dostarczeniu nie przyjmujemy z powrotem, ale uszkodzony bukiet wymieniamy bezpłatnie, jeśli zgłosisz to tego samego dnia."
+    },
+    {
+      "heading": "Prawo odstąpienia od umowy",
+      "body": "Cięte kwiaty i bukiety szybko się psują i są przygotowywane na Twoje zamówienie, dlatego zgodnie z art. 38 ustawy o prawach konsumenta prawo odstąpienia od umowy zawartej na odległość ich nie obejmuje. Wazony, kartki i inne trwałe produkty możesz zwrócić w ciągu 14 dni."
+    },
+    {
+      "heading": "Reklamacje",
+      "body": "Reklamację zgłoś mailowo lub telefonicznie, podając numer zamówienia i zdjęcie bukietu. Odpowiadamy w ciągu 14 dni, a po uznaniu reklamacji wymieniamy bukiet albo zwracamy pieniądze."
+    }
+  ]
+}

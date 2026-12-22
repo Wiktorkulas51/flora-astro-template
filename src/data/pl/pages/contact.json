@@ -1,0 +1,30 @@
+{
+  "seo": {
+    "title": "Kontakt i zamówienia",
+    "description": "Zamów kwiaty na dziś albo zapytaj o ślub lub abonament dla biura. Zadzwoń, napisz albo odwiedź pracownię w Szczecinie przy ulicy Jagiellońskiej 41."
+  },
+  "label": "Kontakt",
+  "heroImage": {
+    "alt": "Lada pracowni kwiatów ze świeżymi bukietami"
+  },
+  "contactCard": {
+    "title": "Porozmawiaj z pracownią bezpośrednio",
+    "phone": "+48 91 421 77 35",
+    "email": "kontakt@florapracownia.pl",
+    "hours": "Poniedziałek do piątku, 8:00 do 19:00. Sobota, 9:00 do 16:00. Niedziela, 10:00 do 14:00.",
+    "address": "ul. Jagiellońska 41, 70-382 Szczecin"
+  },
+  "tagline": "Kontakt",
+  "title": "Napisz, na jaką okazję i pod jaki adres.",
+  "lead": "Zamów bukiet albo zapytaj o ślub lub abonament dla biura. Potwierdzimy telefonicznie albo mailem w ciągu godziny w dni robocze.",
+  "sections": [
+    {
+      "heading": "Co podać",
+      "body": "Okazję, adres dostawy, dzień i okno czasowe oraz kolor lub kwiat, który lubisz albo chcesz pominąć."
+    },
+    {
+      "heading": "Co dalej",
+      "body": "Oddzwaniamy albo piszemy w ciągu godziny, by potwierdzić bukiet, cenę i okno dostawy. Płatność ustalamy przed wyjazdem kuriera."
+    }
+  ]
+}

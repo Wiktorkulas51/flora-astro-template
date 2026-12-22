@@ -1,0 +1,126 @@
+---
+// Siatka bukietów okazji z cenami. Przycisk zamówienia zapisuje wybór (okazja i bukiet)
+// i prowadzi do formularza na dole strony, tak jak w „Skomponuj bukiet”.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+import FloraIcon from './FloraIcon.astro';
+
+interface Props {
+  occasion: string;
+  title?: string;
+}
+
+const { occasion, title } = Astro.props;
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const { composer } = getContent(locale);
+// Bouquets made for this occasion come first, so a bright basket never opens the sympathy page.
+const isPrimary = (item: { occasions: string[] }) => Number(item.occasions[0] === occasion);
+const items = composer.bouquets
+  .filter((item) => item.occasions.includes(occasion))
+  .sort((a, b) => isPrimary(b) - isPrimary(a) || a.price - b.price);
+---
+
+<section class="f-section fgrid" data-bouquet-grid data-occasion={occasion}>
+  <div class="f-wrap">
+    <h2 class="f-h2 fgrid__title">{title ?? t('flora.gridTitle')}</h2>
+    <ul class:list={['fgrid__list', items.length === 3 && 'lg:grid-cols-3!']}>
+      {items.map((item, index) => (
+        <li class:list={['fgrid__item', index % 2 === 1 && 'is-low']}>
+          <div class="f-photo fgrid__photo">
+            <img src={item.image.src} alt={item.image.alt} width="1122" height="1402" loading="lazy" />
+            <span class="f-tag fgrid__price"><span class="f-price">{item.price} {t('flora.currency')}</span></span>
+          </div>
+          <p class="f-name fgrid__name">{item.name}</p>
+          <p class="fgrid__flowers">{item.flowers}</p>
+          <a class="f-btn f-btn--sm" href="#order" data-grid-order={item.id}>
+            <span>{composer.orderLabel}</span>
+            <span class="f-btn__dot"><FloraIcon name="arrow" /></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<script>
+  document.addEventListener('click', (event) => {
+    const link = (event.target as HTMLElement).closest<HTMLAnchorElement>('[data-grid-order]');
+    if (!link) return;
+    const occasion = link.closest<HTMLElement>('[data-bouquet-grid]')?.dataset.occasion;
+    const pick = { occasion, bouquet: link.dataset.gridOrder };
+    try {
+      sessionStorage.setItem('flora-pick', JSON.stringify(pick));
+    } catch {
+      // Wybór i tak trafia do formularza na tej stronie przez zdarzenie.
+    }
+    document.dispatchEvent(new CustomEvent('flora:pick', { detail: pick }));
+  });
+</script>
+
+<style>
+  .fgrid__title {
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+  }
+
+  .fgrid__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+    gap: 2.5rem 1.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .fgrid__item {
+    display: grid;
+    gap: 0.6rem;
+    align-content: start;
+    justify-items: start;
+  }
+
+  .fgrid__photo {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    margin-bottom: 0.6rem;
+  }
+
+  .fgrid__photo img {
+    transition: transform 1.1s var(--flora-ease);
+  }
+
+  .fgrid__item:hover .fgrid__photo img {
+    transform: scale(1.04);
+  }
+
+  .fgrid__price {
+    position: absolute;
+    left: 0.9rem;
+    bottom: 0.9rem;
+  }
+
+  .fgrid__name {
+    margin: 0;
+    font-size: 1.5rem;
+    line-height: 1.15;
+  }
+
+  .fgrid__flowers {
+    margin: 0 0 0.5rem;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    color: var(--flora-muted);
+  }
+
+  @media (min-width: 64rem) {
+    .fgrid__list {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      padding-bottom: 3rem;
+    }
+
+    .fgrid__item.is-low {
+      transform: translateY(3rem);
+    }
+  }
+</style>

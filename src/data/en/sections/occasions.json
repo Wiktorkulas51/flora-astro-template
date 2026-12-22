@@ -1,0 +1,34 @@
+{
+  "title": "What is the occasion?",
+  "description": "Pick the moment you are buying for. Each bouquet has a clear price and we tell you when it can be delivered.",
+  "items": [
+    {
+      "title": "Birthdays",
+      "description": "Bright bouquets for a birthday, a name day or a thank-you.",
+      "price": "from 89 PLN",
+      "href": "/occasions/birthday/",
+      "image": { "src": "/images/demo/bouquet-01.webp", "alt": "Yellow gerberas and roses with small white flowers in kraft paper" }
+    },
+    {
+      "title": "Love and apologies",
+      "description": "Roses and soft colours for a declaration or an apology.",
+      "price": "from 69 PLN",
+      "href": "/occasions/love/",
+      "image": { "src": "/images/demo/bouquet-02.webp", "alt": "Red roses tied with a cream ribbon" }
+    },
+    {
+      "title": "Sympathy",
+      "description": "Quiet arrangements for a funeral or a difficult day, with a card if you wish.",
+      "price": "from 99 PLN",
+      "href": "/occasions/sympathy/",
+      "image": { "src": "/images/demo/bouquet-03.webp", "alt": "White lily and carnation bouquet on a grey background" }
+    },
+    {
+      "title": "For business",
+      "description": "Flowers for a reception desk or office, delivered on a schedule you choose.",
+      "price": "from 240 PLN a month",
+      "href": "/#business",
+      "image": { "src": "/images/demo/bouquet-04.webp", "alt": "Arrangement in a glass vase on a white reception desk" }
+    }
+  ]
+}

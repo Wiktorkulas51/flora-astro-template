@@ -1,0 +1,188 @@
+---
+// Abonament dla firm: jedyne grafitowe pole, dla kontrastu w rytmie strony. Odbitka kompozycji
+// recepcyjnej wychodzi ponad górną krawędź pola.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { noOrphans } from '@/utils/typography';
+import FloraIcon from './FloraIcon.astro';
+
+const locale = getLocale(Astro);
+const { business: b, composer } = getContent(locale);
+const photo = (composer.bouquets.find((item) => item.occasions.includes('business')) ?? composer.bouquets[0]).image;
+const featured = 1;
+---
+
+<section class="fbiz" id="business">
+  <div class="f-wrap">
+    <div class="fbiz__plane on-dark">
+      <div class="fbiz__intro">
+        <figure class="fbiz__print">
+          <div class="f-photo"><img src={photo.src} alt={photo.alt} width="1122" height="1402" loading="lazy" /></div>
+        </figure>
+        <h2 class="f-h2">{noOrphans(b.title)}</h2>
+        <p class="f-lead">{noOrphans(b.description)}</p>
+        <a class="f-btn f-btn--cream" href={b.cta.href}>
+          <span>{b.cta.label}</span>
+          <span class="f-btn__dot"><FloraIcon name="arrow" /></span>
+        </a>
+      </div>
+
+      <ul class="fbiz__plans">
+        {b.plans.map((plan, index) => (
+          <li class:list={['fbiz__plan', index === featured && 'is-featured']}>
+            <div class="fbiz__plan-top">
+              <p class="fbiz__plan-name">{plan.name}</p>
+              <p class="fbiz__plan-freq"><FloraIcon name="calendar" />{plan.frequency}</p>
+            </div>
+            <p class="fbiz__plan-desc">{plan.description}</p>
+            <p class="fbiz__plan-price f-price">{plan.price}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .fbiz {
+    padding-block: clamp(5rem, 9vw, 8rem) clamp(3rem, 5vw, 4rem);
+  }
+
+  .fbiz__plane {
+    display: grid;
+    gap: 2.5rem;
+    padding: clamp(1.6rem, 4vw, 4rem);
+    border-radius: var(--flora-r-plane);
+    background: var(--flora-ink);
+    color: var(--flora-on-dark);
+  }
+
+  .fbiz__intro {
+    position: relative;
+    display: grid;
+    gap: 1.3rem;
+    align-content: start;
+    justify-items: start;
+  }
+
+  .fbiz__print {
+    margin: -4.5rem 0 0.5rem;
+    width: 9.5rem;
+    transform: rotate(-5deg);
+  }
+
+  .fbiz__print .f-photo {
+    aspect-ratio: 4 / 5;
+    border: 0.35rem solid var(--flora-paper);
+    border-radius: 1rem;
+  }
+
+  .fbiz__plans {
+    display: grid;
+    gap: 0.8rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .fbiz__plan {
+    display: grid;
+    gap: 0.6rem;
+    padding: 1.4rem 1.5rem;
+    border-radius: var(--flora-r-card);
+    background: #3a3936;
+    transition: background-color 0.35s var(--flora-ease), transform 0.5s var(--flora-ease);
+  }
+
+  .fbiz__plan:hover {
+    transform: translateX(0.35rem);
+  }
+
+  .fbiz__plan.is-featured {
+    background: var(--flora-sage);
+    color: var(--flora-ink);
+  }
+
+  .fbiz__plan p {
+    margin: 0;
+  }
+
+  .fbiz__plan-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.4rem 1rem;
+  }
+
+  .fbiz__plan-name {
+    font-family: var(--flora-serif);
+    font-size: 1.55rem;
+    line-height: 1.1;
+  }
+
+  .fbiz__plan-freq {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--flora-on-dark-muted);
+  }
+
+  .fbiz__plan.is-featured .fbiz__plan-freq,
+  .fbiz__plan.is-featured .fbiz__plan-desc {
+    color: var(--flora-ink-soft);
+  }
+
+  .fbiz__plan-freq :global(svg) {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .fbiz__plan-desc {
+    font-size: 0.94rem;
+    line-height: 1.5;
+    color: var(--flora-on-dark-muted);
+  }
+
+  .fbiz__plan-price {
+    font-size: 1.6rem;
+  }
+
+  @media (min-width: 64rem) {
+    .fbiz__plane {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      gap: clamp(3rem, 6vw, 6rem);
+      align-items: center;
+    }
+
+    .fbiz__print {
+      margin-top: -8.5rem;
+      width: 11rem;
+    }
+
+    .fbiz__intro .f-h2 {
+      max-width: 12ch;
+    }
+
+    .fbiz__plan {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      column-gap: 2rem;
+    }
+
+    .fbiz__plan-top {
+      grid-column: 1;
+    }
+
+    .fbiz__plan-desc {
+      grid-column: 1;
+    }
+
+    .fbiz__plan-price {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+    }
+  }
+</style>

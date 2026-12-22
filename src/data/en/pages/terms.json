@@ -1,0 +1,36 @@
+{
+  "seo": {
+    "title": "Terms of Service",
+    "description": "Terms of ordering, payment, delivery and returns at Flora Pracownia Kwiatów in Szczecin. Check when an order is confirmed and when you can cancel."
+  },
+  "label": "Terms",
+  "tagline": "Legal",
+  "title": "Terms of Service.",
+  "lead": "These terms apply to orders placed on the website, by phone or in the studio.",
+  "sections": [
+    {
+      "heading": "Orders and confirmation",
+      "body": "An order is confirmed when we call or write back with the bouquet, the price and the delivery window. Until then the order is only a request."
+    },
+    {
+      "heading": "Payment and prices",
+      "body": "Prices include VAT. Payment is made by card or bank transfer before delivery, unless we agree otherwise for business subscriptions."
+    },
+    {
+      "heading": "Delivery",
+      "body": "Delivery windows are given as a range. If we cannot keep the window, we call you first. A recipient who is not at home can receive the bouquet from a neighbour only if you agree it in the order."
+    },
+    {
+      "heading": "Cancellation and returns",
+      "body": "You can cancel an order free of charge until 6 PM on the day before delivery. Fresh flowers cannot be returned once delivered, but we replace a damaged bouquet at no cost if you report it on the day."
+    },
+    {
+      "heading": "Right of withdrawal",
+      "body": "Cut flowers and bouquets spoil quickly and are made to your order, so under Article 38 of the Polish Consumer Rights Act the right to withdraw from a distance contract does not apply to them. Vases, cards and other durable items can be returned within 14 days."
+    },
+    {
+      "heading": "Complaints",
+      "body": "Send a complaint by email or phone with your order number and a photo of the bouquet. We reply within 14 days and, if the complaint is accepted, replace the bouquet or refund the price."
+    }
+  ]
+}

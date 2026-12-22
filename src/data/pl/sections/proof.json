@@ -1,0 +1,14 @@
+{
+  "title": "Osiem lat świeżych kwiatów w Szczecinie.",
+  "description": "Kupujemy u hodowców dwa razy w tygodniu, każdy bukiet robimy ręcznie i dotrzymujemy terminów dostaw. Ta sama florystka prowadzi zamówienie od pierwszego telefonu do chwili, gdy bukiet trafia do odbiorcy.",
+  "image": {
+    "src": "/images/demo/florist.webp",
+    "alt": "Florystka składa bukiet przy stole w pracowni",
+    "placeholder": "Zdjęcie, 4:5. Florystka przy pracy."
+  },
+  "stats": [
+    { "value": "1 200+", "label": "bukietów dowiezionych w ostatnim roku" },
+    { "value": "14:00", "label": "ostatnia godzina zamówienia na dostawę tego samego dnia" },
+    { "value": "8 lat", "label": "pracy z kwiatami w Szczecinie" }
+  ]
+}

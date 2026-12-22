@@ -1,0 +1,40 @@
+{
+  "seo": {
+    "title": "Privacy Policy",
+    "description": "How Flora Pracownia Kwiatów uses personal data from the website, the order form and phone calls, and which rights you have."
+  },
+  "label": "Privacy",
+  "tagline": "Legal",
+  "title": "Privacy Policy.",
+  "lead": "This policy describes what personal data the studio collects when you order, write or call, and what rights you have.",
+  "sections": [
+    {
+      "heading": "Who is responsible",
+      "body": "The controller of your data is Flora Pracownia Kwiatów, ul. Jagiellońska 41, 70-382 Szczecin. You can reach us at kontakt@florapracownia.pl or by phone at +48 91 421 77 35."
+    },
+    {
+      "heading": "What we use it for",
+      "body": "We use your name, phone number, email address and delivery address to confirm and deliver an order, to answer your questions and to issue an invoice when the law requires it."
+    },
+    {
+      "heading": "Legal basis",
+      "body": "We process order data because it is needed to perform the contract (Article 6(1)(b) GDPR), invoice data because the law requires it (Article 6(1)(c) GDPR), and replies to questions on the basis of our legitimate interest in answering them (Article 6(1)(f) GDPR)."
+    },
+    {
+      "heading": "Who receives it",
+      "body": "Only the people who need it to complete your order: our florists and courier, the accounting office, and the companies that host the website and email. We do not sell data and do not send it outside the European Economic Area."
+    },
+    {
+      "heading": "How long we keep it",
+      "body": "We keep order data for the period required by tax law. Messages that do not lead to an order are deleted within three months."
+    },
+    {
+      "heading": "Your rights",
+      "body": "You can ask for access to your data, its correction or deletion, and you can object to processing. Write to us and we answer within one month."
+    },
+    {
+      "heading": "Complaints",
+      "body": "If you think we process your data unlawfully, you can lodge a complaint with the President of the Personal Data Protection Office (UODO), ul. Stawki 2, 00-193 Warsaw."
+    }
+  ]
+}

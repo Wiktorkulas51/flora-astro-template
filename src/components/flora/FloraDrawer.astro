@@ -1,0 +1,217 @@
+---
+// Menu mobilne Flory: pełny ekran na kremie z dużymi linkami w Spectral, okazjami ze zdjęciami,
+// zasadą dostawy i kontaktem. Otwieranie, pułapkę fokusu i Escape obsługuje src/scripts/drawer.ts.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+import LanguageSwitcher from '@components/ui/molecules/Navbar/shared/LanguageSwitcher.astro';
+import FloraLogo from './FloraLogo.astro';
+import FloraIcon from './FloraIcon.astro';
+
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const { header, company, occasions } = getContent(locale);
+const phoneHref = `tel:${company.phone.replace(/\s+/g, '')}`;
+---
+
+<div id="site-nav-drawer" class="fdrawer" role="dialog" aria-modal="true" aria-label={header.aria.drawer}>
+  <div class="fdrawer__top">
+    <button type="button" class="fdrawer__close" data-navbar-close aria-label={header.aria.menuClose}>
+      <FloraIcon name="close" />
+    </button>
+    <FloraLogo />
+    <span class="fdrawer__spacer" aria-hidden="true"></span>
+  </div>
+
+  <nav class="fdrawer__nav" aria-label={header.aria.navMain}>
+    <ul>
+      {header.items.map((item) => (
+        <li><a href={item.href}>{item.label}</a></li>
+      ))}
+    </ul>
+  </nav>
+
+  <ul class="fdrawer__occasions">
+    {occasions.items.map((item) => (
+      <li>
+        <a href={item.href}>
+          <img src={item.image.src} alt="" width="56" height="70" loading="lazy" />
+          <span>{item.title}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+
+  <div class="fdrawer__foot">
+    <p class="fdrawer__rule"><FloraIcon name="truck" />{t('flora.deliveryRule')}</p>
+    <a class="f-btn f-btn--block" href={header.cta.href}>
+      <span>{header.cta.label}</span>
+      <span class="f-btn__dot"><FloraIcon name="arrow" /></span>
+    </a>
+    <div class="fdrawer__contact">
+      <a href={phoneHref}><FloraIcon name="phone" />{company.phone}</a>
+      <LanguageSwitcher />
+    </div>
+  </div>
+  <img class="fdrawer__flower" src="/images/demo/flower-tulip-cutout.webp" alt="" width="160" height="240" aria-hidden="true" />
+</div>
+
+<style>
+  .fdrawer {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+    padding: 0 var(--flora-gutter) 2rem;
+    background: var(--flora-cream);
+    color: var(--flora-ink);
+    overflow-y: auto;
+    overflow-x: hidden;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-0.8rem);
+    transition: opacity 0.35s var(--flora-ease), transform 0.5s var(--flora-ease), visibility 0s linear 0.5s;
+  }
+
+  .fdrawer:global(.is-open) {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition-delay: 0s;
+  }
+
+  /* The fixed template badge would cover the phone number at the bottom of the open menu. */
+  :global(body:has(.fdrawer.is-open) [data-template-demo-badge]) {
+    display: none;
+  }
+
+  .fdrawer__top {
+    display: grid;
+    grid-template-columns: 2.75rem 1fr 2.75rem;
+    align-items: center;
+    justify-items: center;
+    min-height: 5rem;
+  }
+
+  .fdrawer__close {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    border: 0;
+    background: var(--flora-ink);
+    color: var(--flora-cream);
+    cursor: pointer;
+  }
+
+  .fdrawer__close :global(svg) {
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+
+  .fdrawer__nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .fdrawer__nav a {
+    display: block;
+    padding: 0.45rem 0;
+    font-family: var(--flora-serif);
+    font-size: clamp(2.1rem, 9vw, 2.8rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--flora-ink);
+    text-decoration: none;
+  }
+
+  .fdrawer__nav a:hover {
+    color: var(--flora-rose-deep);
+  }
+
+  .fdrawer__occasions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .fdrawer__occasions a {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.4rem 0.75rem 0.4rem 0.4rem;
+    border-radius: var(--flora-r-small);
+    background: var(--flora-paper);
+    color: var(--flora-ink);
+    font: 500 0.92rem/1.2 var(--flora-sans);
+    text-decoration: none;
+  }
+
+  .fdrawer__occasions img {
+    width: 2.6rem;
+    height: 3.2rem;
+    object-fit: cover;
+    border-radius: 0.5rem;
+    flex: none;
+  }
+
+  .fdrawer__foot {
+    display: grid;
+    gap: 1rem;
+    margin-top: auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .fdrawer__rule {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0;
+    padding: 0.85rem 1rem;
+    border-radius: var(--flora-r-small);
+    background: var(--flora-sage-tint);
+    color: var(--flora-sage-deep);
+    font: 600 0.92rem/1.3 var(--flora-sans);
+  }
+
+  .fdrawer__contact {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .fdrawer__contact a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--flora-ink);
+    font: 600 1rem/1 var(--flora-sans);
+    text-decoration: none;
+  }
+
+  .fdrawer__flower {
+    position: absolute;
+    right: -1.6rem;
+    top: 5.5rem;
+    width: 7.5rem;
+    height: auto;
+    transform: rotate(14deg);
+    pointer-events: none;
+    opacity: 0.95;
+  }
+
+  @media (min-width: 64rem) {
+    .fdrawer {
+      display: none;
+    }
+  }
+</style>

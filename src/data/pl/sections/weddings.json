@@ -1,0 +1,25 @@
+{
+  "title": "Kwiaty na Wasz dzień, od ceremonii po stół",
+  "description": "Dekorujemy salę ceremonii, łuk i stoły w kolorach, które wybierzecie. Napiszcie datę i miejsce, a w ciągu dwóch dni roboczych wyślemy wycenę.",
+  "packages": [
+    { "name": "Ceremonia", "price": "od 1 200 zł", "description": "Kwiaty na łuk albo nawę i bukiety dla pary oraz świadkowych." },
+    { "name": "Ceremonia i stół", "price": "od 2 400 zł", "description": "Wszystko z pakietu ceremonii oraz centralne kompozycje na stół weselny." },
+    { "name": "Pełna dekoracja", "price": "od 3 800 zł", "description": "Sala, ceremonia, stół i bukiet dla każdego stołu gości." }
+  ],
+  "gallery": [
+    { "src": "/images/demo/wedding-hall.webp", "alt": "Sala weselna udekorowana kwiatami w polskim dworku" },
+    { "src": "/images/demo/wedding-table.webp", "alt": "Stół weselny z niskimi wazonami i świecami" },
+    { "src": "/images/demo/wedding-arch.webp", "alt": "Łuk ślubny z kwiatów w ogrodzie" }
+  ],
+  "form": {
+    "title": "Poproś o wycenę na wesele",
+    "submitLabel": "Wyślij zapytanie o wycenę",
+    "fields": [
+      { "name": "date", "label": "Data ślubu", "type": "date", "required": true, "placeholder": "" },
+      { "name": "venue", "label": "Miejsce", "type": "text", "required": true, "placeholder": "Sala albo kościół" },
+      { "name": "guests", "label": "Liczba gości", "type": "number", "required": true, "placeholder": "80" },
+      { "name": "budget", "label": "Budżet na kwiaty", "type": "text", "required": false, "placeholder": "Na przykład 3 000 zł" },
+      { "name": "message", "label": "Wasze pomysły", "type": "textarea", "required": false, "placeholder": "Kolory, styl, kwiaty, które lubicie." }
+    ]
+  }
+}

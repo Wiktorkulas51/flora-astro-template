@@ -1,0 +1,31 @@
+{
+  "seo": {
+    "title": "Weddings and events",
+    "description": "Flower decoration for weddings in Szczecin: arch, tables and hall. Send the date and venue, and we reply with a quote within two working days."
+  },
+  "label": "Weddings",
+  "heroImage": {
+    "alt": "Wedding hall decorated with flowers in a Polish manor"
+  },
+  "tagline": "Weddings and events",
+  "title": "Wedding flowers, from the arch to the table.",
+  "lead": "We decorate weddings, christenings and company events in Szczecin and the surrounding area. Tell us the date and the venue and we quote within two working days.",
+  "sections": [
+    {
+      "heading": "Ceremony",
+      "body": "The arch, the aisle and the bouquets for the couple and the witnesses. We visit the venue before the day to check the light and the space."
+    },
+    {
+      "heading": "Reception",
+      "body": "Centrepieces for every table, low vases that do not block the view, and candles that work with the flowers in the evening light."
+    },
+    {
+      "heading": "Planning with you",
+      "body": "We agree the colours and the budget in one meeting, then send a mood board and a fixed quote. Changes are possible until two weeks before the day."
+    }
+  ],
+  "cta": {
+    "label": "Ask for a wedding quote",
+    "href": "/contact/"
+  }
+}

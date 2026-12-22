@@ -1,0 +1,533 @@
+---
+// WYRÓŻNIK: „Skomponuj bukiet”. Okazja, kolor i budżet wybierają 3 najlepiej pasujące bukiety
+// z katalogu. Przycisk zamówienia przekazuje wybór do formularza (#order) przez zdarzenie
+// flora:pick i sessionStorage, więc działa też po przejściu na stronę kontaktu.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+import { noOrphans } from '@/utils/typography';
+import FloraIcon from './FloraIcon.astro';
+
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const { composer: c } = getContent(locale);
+const defaults = { occasion: c.occasionOptions[0].id, color: c.colorOptions[c.colorOptions.length - 1].id, budget: c.budgetOptions[0].id };
+---
+
+<section class="fcomp" id="composer" data-composer>
+  <div class="fcomp__plane">
+    <img class="fcomp__flower" src="/images/demo/flower-tulip-cutout.webp" alt="" width="1024" height="1536" loading="lazy" aria-hidden="true" />
+    <div class="f-wrap">
+      <div class="fcomp__head">
+        <h2 class="f-h2">{noOrphans(c.title)}</h2>
+        <p class="f-lead">{noOrphans(c.description)}</p>
+      </div>
+
+      <form class="fcomp__panel" data-composer-form onsubmit="return false">
+        <fieldset class="fcomp__group">
+          <legend><span class="fcomp__step">1</span>{c.steps.occasion.title}</legend>
+          <div class="fcomp__pills">
+            {c.occasionOptions.map((option) => (
+              <label class="fcomp__pill">
+                <input type="radio" name="occasion" value={option.id} checked={option.id === defaults.occasion} />
+                <span>{option.label}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset class="fcomp__group">
+          <legend><span class="fcomp__step">2</span>{c.steps.color.title}<span class="fcomp__chosen" data-color-label></span></legend>
+          <div class="fcomp__swatches">
+            {c.colorOptions.map((option) => (
+              <label class="fcomp__swatch" title={option.label}>
+                <input type="radio" name="color" value={option.id} checked={option.id === defaults.color} />
+                <span class:list={['fcomp__dot', `fcomp__dot--${option.id}`]} aria-hidden="true"></span>
+                <span class="fcomp__swatch-label">{option.label}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset class="fcomp__group">
+          <legend><span class="fcomp__step">3</span>{c.steps.budget.title}</legend>
+          <div class="fcomp__seg" data-seg>
+            <span class="fcomp__seg-ind" aria-hidden="true" data-seg-ind></span>
+            {c.budgetOptions.map((option) => (
+              <label class="fcomp__seg-opt">
+                <input type="radio" name="budget" value={option.id} data-min={option.min} data-max={option.max} checked={option.id === defaults.budget} />
+                <span>{option.label}</span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      </form>
+
+      <h3 class="fcomp__results-title" aria-live="polite" data-composer-count>{c.resultsTitle}</h3>
+      <ul class="fcomp__results" data-composer-results>
+        {c.bouquets.map((item) => (
+          <li
+            class="fcomp__card"
+            data-id={item.id}
+            data-price={item.price}
+            data-occasions={item.occasions.join(' ')}
+            data-colors={item.colors.join(' ')}
+            hidden
+          >
+            <div class="f-photo fcomp__photo">
+              <img src={item.image.src} alt={item.image.alt} width="1122" height="1402" loading="lazy" />
+            </div>
+            <div class="fcomp__card-body">
+              <p class="fcomp__name f-name">{item.name}</p>
+              <p class="fcomp__flowers">{item.flowers}</p>
+              <div class="fcomp__card-foot">
+                <p class="f-price fcomp__price">{item.price} {t('flora.currency')}</p>
+                <a class="f-btn f-btn--sm" href="#order" data-composer-order={item.id}>
+                  <span>{c.orderLabel}</span>
+                  <span class="f-btn__dot"><FloraIcon name="arrow" /></span>
+                </a>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p class="fcomp__empty" data-composer-empty hidden>{c.emptyResult}</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  const setup = () => {
+    const root = document.querySelector<HTMLElement>('[data-composer]');
+    if (!root || root.dataset.ready) return;
+    root.dataset.ready = '1';
+    const form = root.querySelector<HTMLFormElement>('[data-composer-form]')!;
+    const cards = Array.from(root.querySelectorAll<HTMLElement>('.fcomp__card'));
+    const list = root.querySelector<HTMLElement>('[data-composer-results]')!;
+    const empty = root.querySelector<HTMLElement>('[data-composer-empty]')!;
+    const seg = root.querySelector<HTMLElement>('[data-seg]')!;
+    const ind = root.querySelector<HTMLElement>('[data-seg-ind]')!;
+
+    const value = (name: string) => form.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`);
+
+    // Magic line pod wybranym budżetem
+    const moveIndicator = () => {
+      const label = value('budget')?.closest<HTMLElement>('label');
+      if (!label) return;
+      ind.style.width = `${label.offsetWidth}px`;
+      ind.style.height = `${label.offsetHeight}px`;
+      ind.style.transform = `translate(${label.offsetLeft}px, ${label.offsetTop}px)`;
+      seg.classList.add('is-ready');
+    };
+
+    // Okazja i budżet ważą najwięcej, kolor rozstrzyga między podobnymi bukietami.
+    const update = () => {
+      const occasion = value('occasion')?.value ?? '';
+      const color = value('color')?.value ?? '';
+      const budget = value('budget');
+      const min = Number(budget?.dataset.min ?? 0);
+      const max = Number(budget?.dataset.max ?? Infinity);
+      const mid = (min + Math.min(max, min + 150)) / 2;
+      const scored = cards.map((card) => {
+        const price = Number(card.dataset.price);
+        const inBudget = price >= min && price <= max;
+        const score =
+          (card.dataset.occasions?.split(' ').includes(occasion) ? 4 : 0) +
+          (inBudget ? 3 : 0) +
+          (card.dataset.colors?.split(' ').includes(color) ? 2 : 0);
+        return { card, score, distance: Math.abs(price - mid), relevant: score >= 4 };
+      });
+      scored.sort((a, b) => b.score - a.score || a.distance - b.distance);
+      const top = scored.filter((item) => item.score > 0).slice(0, 3);
+      cards.forEach((card) => {
+        card.hidden = true;
+        card.classList.remove('is-in');
+      });
+      top.forEach((item, index) => {
+        item.card.hidden = false;
+        list.appendChild(item.card);
+        item.card.style.setProperty('--i', String(index));
+        requestAnimationFrame(() => item.card.classList.add('is-in'));
+      });
+      empty.hidden = top.some((item) => item.relevant);
+      // Na desktopie próbki kolorów są bez podpisów, więc nazwa wybranego koloru stoi przy legendzie.
+      const colorLabel = root.querySelector<HTMLElement>('[data-color-label]');
+      if (colorLabel) colorLabel.textContent = value('color')?.closest('label')?.getAttribute('title') ?? '';
+      moveIndicator();
+    };
+
+    form.addEventListener('change', update);
+    window.addEventListener('resize', moveIndicator);
+    update();
+
+    root.addEventListener('click', (event) => {
+      const link = (event.target as HTMLElement).closest<HTMLAnchorElement>('[data-composer-order]');
+      if (!link) return;
+      const pick = { occasion: value('occasion')?.value, bouquet: link.dataset.composerOrder };
+      try {
+        sessionStorage.setItem('flora-pick', JSON.stringify(pick));
+      } catch {
+        // Bez sessionStorage wybór i tak trafia do formularza na tej stronie przez zdarzenie.
+      }
+      document.dispatchEvent(new CustomEvent('flora:pick', { detail: pick }));
+    });
+  };
+  setup();
+  document.addEventListener('astro:page-load', setup);
+</script>
+
+<style>
+  .fcomp {
+    position: relative;
+    padding-block: clamp(3rem, 6vw, 5rem) clamp(2rem, 4vw, 3rem);
+  }
+
+  .fcomp__plane {
+    position: relative;
+    margin-inline: clamp(0.5rem, 1.2vw, 1rem);
+    padding-block: clamp(3.5rem, 6vw, 6rem);
+    border-radius: var(--flora-r-plane);
+    background: var(--flora-sage);
+  }
+
+  .fcomp__flower {
+    position: absolute;
+    right: clamp(1rem, 7vw, 7rem);
+    top: clamp(-7rem, -8vw, -4.5rem);
+    width: clamp(5rem, 8vw, 7.5rem);
+    height: auto;
+    transform: rotate(14deg);
+    transform-origin: 50% 100%;
+    pointer-events: none;
+    filter: drop-shadow(0 0.8rem 1rem rgba(40, 50, 40, 0.25));
+  }
+
+  .fcomp__head {
+    display: grid;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .fcomp__head .f-lead {
+    color: var(--flora-ink-soft);
+  }
+
+  .fcomp__panel {
+    display: grid;
+    gap: 1.6rem;
+    padding: clamp(1.25rem, 2.5vw, 2rem);
+    border-radius: var(--flora-r-card);
+    background: var(--flora-cream);
+  }
+
+  .fcomp__group {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+  }
+
+  .fcomp__group legend {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.85rem;
+    font: 600 0.95rem/1.2 var(--flora-sans);
+  }
+
+  .fcomp__chosen {
+    display: none;
+    font-weight: 400;
+    color: var(--flora-muted);
+  }
+
+  .fcomp__chosen::before {
+    content: ': ';
+  }
+
+  .fcomp__step {
+    display: grid;
+    place-items: center;
+    width: 1.65rem;
+    height: 1.65rem;
+    border-radius: 50%;
+    background: var(--flora-ink);
+    color: var(--flora-cream);
+    font-size: 0.8rem;
+  }
+
+  .fcomp input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .fcomp__pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .fcomp__pill span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.6rem;
+    padding: 0 1.05rem;
+    border-radius: 999px;
+    background: var(--flora-paper);
+    box-shadow: inset 0 0 0 1px var(--flora-line);
+    font-size: 0.94rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.3s var(--flora-ease), color 0.3s var(--flora-ease), box-shadow 0.3s var(--flora-ease);
+  }
+
+  .fcomp__pill:hover span {
+    box-shadow: inset 0 0 0 1px var(--flora-rose);
+  }
+
+  .fcomp__pill input:checked + span {
+    background: var(--flora-rose);
+    color: var(--flora-cream);
+    box-shadow: inset 0 0 0 1px var(--flora-rose);
+  }
+
+  .fcomp__pill input:focus-visible + span,
+  .fcomp__swatch input:focus-visible + .fcomp__dot,
+  .fcomp__seg-opt input:focus-visible + span {
+    outline: 2px solid var(--flora-rose-deep);
+    outline-offset: 3px;
+  }
+
+  .fcomp__swatches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.9rem;
+  }
+
+  .fcomp__swatch {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    font-size: 0.92rem;
+  }
+
+  .fcomp__dot {
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1px rgba(44, 43, 41, 0.15), 0 0 0 3px var(--flora-cream), 0 0 0 4px transparent;
+    transition: box-shadow 0.3s var(--flora-ease), transform 0.45s var(--flora-ease);
+  }
+
+  .fcomp__swatch:hover .fcomp__dot {
+    transform: scale(1.06);
+  }
+
+  .fcomp__swatch input:checked + .fcomp__dot {
+    box-shadow: inset 0 0 0 1px rgba(44, 43, 41, 0.15), 0 0 0 3px var(--flora-cream), 0 0 0 4.5px var(--flora-ink);
+  }
+
+  .fcomp__swatch input:checked ~ .fcomp__swatch-label {
+    font-weight: 600;
+  }
+
+  .fcomp__dot--rose { background: var(--flora-rose); }
+  .fcomp__dot--white { background: var(--flora-paper); }
+  .fcomp__dot--pastel { background: conic-gradient(var(--flora-blush) 0 50%, #e9e1f2 50% 100%); }
+  .fcomp__dot--sun { background: #f2c14e; }
+  .fcomp__dot--mix { background: conic-gradient(var(--flora-rose) 0 25%, #f2c14e 25% 50%, var(--flora-sage) 50% 75%, #5b6fb8 75% 100%); }
+
+  /* Na telefonie opcje budżetu jedna pod drugą, magic line jedzie w pionie */
+  .fcomp__seg {
+    position: relative;
+    display: grid;
+    padding: 0.3rem;
+    border-radius: 1.4rem;
+    background: var(--flora-paper);
+    box-shadow: inset 0 0 0 1px var(--flora-line);
+  }
+
+  .fcomp__seg-ind {
+    position: absolute;
+    left: 0;
+    top: 0;
+    border-radius: 999px;
+    background: var(--flora-ink);
+    opacity: 0;
+  }
+
+  .fcomp__seg.is-ready .fcomp__seg-ind {
+    opacity: 1;
+    transition: transform 0.5s var(--flora-ease), width 0.5s var(--flora-ease);
+  }
+
+  .fcomp__seg-opt {
+    position: relative;
+    z-index: 1;
+  }
+
+  .fcomp__seg-opt span {
+    display: flex;
+    align-items: center;
+    min-height: 2.4rem;
+    padding: 0 1rem;
+    border-radius: 999px;
+    font-size: 0.92rem;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.35s var(--flora-ease);
+  }
+
+  .fcomp__seg-opt input:checked + span {
+    color: var(--flora-cream);
+  }
+
+  .fcomp__results-title {
+    margin: 2.5rem 0 1.2rem;
+    font: 600 1rem/1.2 var(--flora-sans);
+  }
+
+  .fcomp__results {
+    display: grid;
+    gap: 1rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .fcomp__card {
+    display: grid;
+    grid-template-columns: 6rem minmax(0, 1fr);
+    gap: 1rem;
+    padding: 0.6rem;
+    border-radius: var(--flora-r-card);
+    background: var(--flora-paper);
+    opacity: 0;
+    transform: translateY(0.8rem);
+  }
+
+  .fcomp__card.is-in {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.5s var(--flora-ease) calc(var(--i, 0) * 70ms), transform 0.7s var(--flora-ease) calc(var(--i, 0) * 70ms);
+  }
+
+  .fcomp__photo {
+    aspect-ratio: 4 / 5;
+    box-shadow: none;
+    border-radius: 0.8rem;
+  }
+
+  .fcomp__card-body {
+    display: grid;
+    gap: 0.35rem;
+    align-content: start;
+    padding: 0.3rem 0.4rem 0.4rem 0;
+  }
+
+  .fcomp__card-body p {
+    margin: 0;
+  }
+
+  .fcomp__name {
+    font-size: 1.35rem;
+    line-height: 1.15;
+  }
+
+  .fcomp__flowers {
+    font-size: 0.88rem;
+    line-height: 1.45;
+    color: var(--flora-muted);
+  }
+
+  .fcomp__card-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem 1rem;
+    margin-top: 0.4rem;
+  }
+
+  .fcomp__price {
+    font-size: 1.5rem;
+    color: var(--flora-rose-deep);
+  }
+
+  .fcomp__empty {
+    margin: 1rem 0 0;
+    padding: 1rem 1.2rem;
+    border-radius: var(--flora-r-small);
+    background: var(--flora-cream);
+  }
+
+  @media (min-width: 30rem) {
+    .fcomp__seg {
+      display: inline-flex;
+      border-radius: 999px;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .fcomp__head {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      align-items: end;
+      gap: 3rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .fcomp__results {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .fcomp__card {
+      grid-template-columns: 1fr;
+      padding: 0.6rem 0.6rem 1.2rem;
+    }
+
+    .fcomp__card-body {
+      padding: 0.6rem 0.7rem 0;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .fcomp__panel {
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) auto;
+      gap: 2.5rem;
+    }
+
+    .fcomp__swatch-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+
+    .fcomp__swatches {
+      gap: 0.75rem;
+    }
+
+    .fcomp__chosen {
+      display: inline;
+      margin-left: -0.6rem;
+    }
+
+    .fcomp__dot {
+      width: 2.5rem;
+      height: 2.5rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fcomp__card {
+      opacity: 1;
+      transform: none;
+    }
+  }
+</style>

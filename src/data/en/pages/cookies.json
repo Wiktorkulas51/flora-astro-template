@@ -1,0 +1,24 @@
+{
+  "seo": {
+    "title": "Cookie Policy",
+    "description": "Which cookies the Flora website uses, why we set them, and how to change your choice at any time. Necessary cookies do not need consent."
+  },
+  "label": "Cookies",
+  "tagline": "Legal",
+  "title": "Cookie Policy.",
+  "lead": "This page explains which cookies and similar technologies the website uses and how you can control them.",
+  "sections": [
+    {
+      "heading": "Necessary cookies",
+      "body": "The site stores a small amount of data needed to remember your cookie choice and the items you put in the order form. These cookies do not need your consent."
+    },
+    {
+      "heading": "Analytics",
+      "body": "With your consent we may measure visits to the site in aggregate, to see which pages help people order. You can withdraw this consent at any time by deleting cookies in your browser."
+    },
+    {
+      "heading": "Changing your choice",
+      "body": "You can accept, limit to necessary cookies or change your choice in your browser settings. Turning cookies off may make some parts of the order form work less smoothly."
+    }
+  ]
+}

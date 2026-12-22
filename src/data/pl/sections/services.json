@@ -1,0 +1,28 @@
+{
+  "title": "Trzy okazje, na które robimy bukiety najczęściej.",
+  "description": "Każda okazja ma własne bukiety, ceny i krótki poradnik wyboru. Wybierz tę, która pasuje do Twojego momentu.",
+  "link": {
+    "label": "Wszystkie okazje",
+    "href": "/occasions/"
+  },
+  "items": [
+    {
+      "title": "Urodziny",
+      "description": "Wesołe bukiety na urodziny, imieniny albo podziękowanie.",
+      "href": "/occasions/birthday/",
+      "image": { "src": "/images/demo/bouquet-05.webp", "alt": "Pastelowy bukiet róż i hortensji z różową wstążką", "placeholder": "Zdjęcie bukietu, 4:3." }
+    },
+    {
+      "title": "Miłość i przeprosiny",
+      "description": "Róże i delikatne kolory na wyznanie albo przeprosiny.",
+      "href": "/occasions/love/",
+      "image": { "src": "/images/demo/bouquet-07.webp", "alt": "Polne maki, chabry i rumianki w wiklinowym koszu", "placeholder": "Zdjęcie bukietu, 4:3." }
+    },
+    {
+      "title": "Kondolencje",
+      "description": "Spokojne kompozycje na pogrzeb albo trudny dzień.",
+      "href": "/occasions/sympathy/",
+      "image": { "src": "/images/demo/bouquet-03.webp", "alt": "Białe lilie na kondolencje", "placeholder": "Zdjęcie bukietu, 4:3." }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "title": "Fresh flowers in the office, without reminders",
+  "description": "A subscription for a reception desk, a meeting room or an office floor. We agree the schedule once and the flowers arrive on time.",
+  "plans": [
+    {
+      "name": "Reception",
+      "frequency": "Every two weeks",
+      "price": "240 PLN a month",
+      "description": "Two arrangements in a glass vase for one reception desk."
+    },
+    {
+      "name": "Office",
+      "frequency": "Every week",
+      "price": "420 PLN a month",
+      "description": "Weekly arrangements for a reception and one meeting room."
+    },
+    {
+      "name": "Company Plus",
+      "frequency": "Every week",
+      "price": "790 PLN a month",
+      "description": "Weekly flowers for the whole floor, plus a seasonal decoration for the office."
+    }
+  ],
+  "cta": {
+    "label": "Ask about a subscription",
+    "href": "/contact/"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "seo": {
+    "title": "Polityka prywatności",
+    "description": "Jak Flora Pracownia Kwiatów używa danych osobowych z serwisu, formularza zamówienia i rozmów telefonicznych oraz jakie masz prawa."
+  },
+  "label": "Prywatność",
+  "tagline": "Prawne",
+  "title": "Polityka prywatności.",
+  "lead": "Ta polityka opisuje, jakie dane osobowe pracownia zbiera, gdy zamawiasz, piszesz lub dzwonisz, i jakie masz prawa.",
+  "sections": [
+    {
+      "heading": "Kto odpowiada za dane",
+      "body": "Administratorem Twoich danych jest Flora Pracownia Kwiatów, ul. Jagiellońska 41, 70-382 Szczecin. Możesz się z nami skontaktować pod adresem kontakt@florapracownia.pl albo telefonicznie pod numerem +48 91 421 77 35."
+    },
+    {
+      "heading": "Do czego ich używamy",
+      "body": "Imię i nazwisko, numer telefonu, adres e-mail i adres dostawy wykorzystujemy do potwierdzenia i dostarczenia zamówienia, odpowiedzi na pytania oraz wystawienia faktury, gdy wymagają tego przepisy."
+    },
+    {
+      "heading": "Podstawa prawna",
+      "body": "Dane z zamówienia przetwarzamy, bo są potrzebne do wykonania umowy (art. 6 ust. 1 lit. b RODO), dane do faktury, bo wymagają tego przepisy (art. 6 ust. 1 lit. c RODO), a odpowiedzi na pytania na podstawie naszego prawnie uzasadnionego interesu (art. 6 ust. 1 lit. f RODO)."
+    },
+    {
+      "heading": "Kto je otrzymuje",
+      "body": "Tylko osoby i firmy potrzebne do realizacji zamówienia: nasze florystki i kurier, biuro rachunkowe oraz firmy, które utrzymują stronę i pocztę. Nie sprzedajemy danych i nie przekazujemy ich poza Europejski Obszar Gospodarczy."
+    },
+    {
+      "heading": "Jak długo je przechowujemy",
+      "body": "Dane z zamówień przechowujemy przez okres wymagany przepisami podatkowymi. Wiadomości, które nie prowadzą do zamówienia, usuwamy w ciągu trzech miesięcy."
+    },
+    {
+      "heading": "Twoje prawa",
+      "body": "Możesz zażądać dostępu do swoich danych, ich sprostowania lub usunięcia oraz sprzeciwić się przetwarzaniu. Napisz do nas, a odpowiemy w ciągu miesiąca."
+    },
+    {
+      "heading": "Skarga",
+      "body": "Jeśli uważasz, że przetwarzamy Twoje dane niezgodnie z prawem, możesz złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych, ul. Stawki 2, 00-193 Warszawa."
+    }
+  ]
+}

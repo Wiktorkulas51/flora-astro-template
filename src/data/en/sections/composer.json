@@ -1,0 +1,104 @@
+{
+  "title": "Build a bouquet in three steps",
+  "description": "Choose the occasion, colour and budget. We show three bouquets that fit, with prices and a button that sends your choice to the order form.",
+  "steps": {
+    "occasion": { "title": "Occasion", "hint": "Who is it for and why?" },
+    "color": { "title": "Colour", "hint": "The colours you like best." },
+    "budget": { "title": "Budget", "hint": "What you want to spend." }
+  },
+  "occasionOptions": [
+    { "id": "birthday", "label": "Birthday" },
+    { "id": "love", "label": "Love or apology" },
+    { "id": "sympathy", "label": "Sympathy" },
+    { "id": "business", "label": "Office or company" }
+  ],
+  "colorOptions": [
+    { "id": "rose", "label": "Pink and red" },
+    { "id": "white", "label": "White" },
+    { "id": "pastel", "label": "Pastel" },
+    { "id": "sun", "label": "Sunny yellow" },
+    { "id": "mix", "label": "Mixed" }
+  ],
+  "budgetOptions": [
+    { "id": "under-120", "label": "Up to 120 PLN", "min": 0, "max": 119 },
+    { "id": "120-220", "label": "120 to 220 PLN", "min": 120, "max": 220 },
+    { "id": "over-220", "label": "Over 220 PLN", "min": 221, "max": 100000 }
+  ],
+  "resultsTitle": "Three bouquets closest to your choice",
+  "emptyResult": "No bouquet matches this exact mix. Send us a message and we will make one for you.",
+  "orderLabel": "Order this bouquet",
+  "bouquets": [
+    {
+      "id": "sunny-birthday",
+      "name": "Sunny Birthday",
+      "flowers": "Yellow gerberas, sunflowers, craspedia, kraft paper",
+      "price": 89,
+      "occasions": ["birthday"],
+      "colors": ["sun", "mix"],
+      "image": { "src": "/images/demo/bouquet-01.webp", "alt": "Yellow gerberas and roses with small white flowers in kraft paper" }
+    },
+    {
+      "id": "red-roses",
+      "name": "Fifteen Red Roses",
+      "flowers": "Red roses, eucalyptus, cream paper",
+      "price": 189,
+      "occasions": ["love"],
+      "colors": ["rose"],
+      "image": { "src": "/images/demo/bouquet-02.webp", "alt": "Bouquet of fifteen red roses tied with a cream ribbon" }
+    },
+    {
+      "id": "white-lilies",
+      "name": "White Farewell",
+      "flowers": "White lilies, white carnations, ruscus",
+      "price": 149,
+      "occasions": ["sympathy"],
+      "colors": ["white"],
+      "image": { "src": "/images/demo/bouquet-03.webp", "alt": "White lilies, roses and carnations tied with a cream ribbon" }
+    },
+    {
+      "id": "reception-vase",
+      "name": "Reception Vase",
+      "flowers": "Seasonal mixed flowers in a glass vase, changed every two weeks",
+      "price": 240,
+      "occasions": ["business"],
+      "colors": ["white", "mix"],
+      "image": { "src": "/images/demo/bouquet-04.webp", "alt": "Reception Vase arrangement on a white desk" }
+    },
+    {
+      "id": "pastel-peonies",
+      "name": "Pastel Peonies",
+      "flowers": "Peonies, ranunculus, sage paper",
+      "price": 249,
+      "occasions": ["birthday", "love", "sympathy"],
+      "colors": ["pastel"],
+      "image": { "src": "/images/demo/bouquet-05.webp", "alt": "Pastel bouquet of roses and hydrangeas with a pink ribbon" }
+    },
+    {
+      "id": "wildflower-basket",
+      "name": "Wildflower Basket",
+      "flowers": "Cornflowers, daisies, grasses, wicker basket",
+      "price": 99,
+      "occasions": ["birthday", "sympathy", "business"],
+      "colors": ["mix"],
+      "image": { "src": "/images/demo/bouquet-06.webp", "alt": "Poppies, cornflowers and daisies in a wicker basket" }
+    },
+    {
+      "id": "pink-eucalyptus",
+      "name": "Pink Mix",
+      "flowers": "Pink roses, eucalyptus, scabiosa",
+      "price": 139,
+      "occasions": ["love", "birthday", "business"],
+      "colors": ["rose", "pastel"],
+      "image": { "src": "/images/demo/bouquet-07.webp", "alt": "Bouquet of pink roses and carnations with eucalyptus" }
+    },
+    {
+      "id": "spring-tulips",
+      "name": "Little Spring Tulips",
+      "flowers": "Tulips, ruscus, kraft paper",
+      "price": 69,
+      "occasions": ["love"],
+      "colors": ["pastel", "sun"],
+      "image": { "src": "/images/demo/bouquet-08.webp", "alt": "Small bouquet of spring tulips in paper" }
+    }
+  ]
+}

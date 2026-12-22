@@ -1,0 +1,32 @@
+{
+  "seo": {
+    "title": "Kwiaty na kondolencje",
+    "description": "Kwiaty na kondolencje i pogrzeb w Szczecinie od 99 zł. Spokojne kompozycje, kartka i dostawa do kościoła albo domu w ustalonym czasie."
+  },
+  "label": "Kondolencje",
+  "heroImage": {
+    "alt": "Biały bukiet z lilii i goździków na szarym tle",
+    "note": "Od 99 zł, dostawa do kościoła lub domu"
+  },
+  "tagline": "Okazje, kondolencje",
+  "title": "Spokojne kwiaty na trudny dzień.",
+  "lead": "Pomożemy dobrać stonowane kompozycje na pogrzeb, stypę albo wizytę u rodziny i dowieziemy je do kościoła lub domu w ustalonym czasie.",
+  "sections": [
+    {
+      "heading": "Spokojne kolory",
+      "body": "Białe lilie, goździki i mieszane kompozycje w bieli to klasyczny wybór. Jeśli rodzina prosi o coś innego, proponujemy delikatne pastele."
+    },
+    {
+      "heading": "Dostawa do kościoła",
+      "body": "Podaj miejsce i godzinę ceremonii. Potwierdzamy okno dostawy telefonicznie, żeby kwiaty dotarły przed rozpoczęciem."
+    },
+    {
+      "heading": "Kartka, jeśli chcesz",
+      "body": "Piszemy krótką kartkę kondolencyjną Twoimi słowami. Możesz też zamówić kwiaty bez kartki i podpisać je samodzielnie."
+    }
+  ],
+  "cta": {
+    "label": "Zamów kwiaty na kondolencje",
+    "href": "/contact/"
+  }
+}

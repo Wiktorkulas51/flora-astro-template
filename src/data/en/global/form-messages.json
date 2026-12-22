@@ -1,0 +1,61 @@
+{
+  "submitLabel": "Send order request",
+  "submittingLabel": "Sending...",
+  "loadingTitle": "Sending your request",
+  "loadingMessage": "Please wait a moment while the form is submitted.",
+  "successTitle": "Request received",
+  "errorTitle": "Request could not be sent",
+  "resetLabel": "Send another request",
+  "retryLabel": "Try again",
+  "successMessage": "Thank you. We will confirm your order by phone or email within one working hour.",
+  "errorMessage": "Something went wrong. Please call us at +48 91 421 77 35.",
+  "networkError": "A network error occurred. Check your connection and try again.",
+  "privacyNote": "By sending this form you agree to the processing of your data to answer your request, as described in our privacy policy.",
+  "privacyLinkLabel": "privacy policy",
+  "privacyHref": "/privacy-policy/",
+  "heading": "Order or ask about a bouquet",
+  "intro": "Tell us the occasion, the day and the address. We confirm by phone or email within one working hour.",
+  "endpoint": "",
+  "demoMessage": "This form does not send data yet. It will be connected to the studio inbox when the site goes live.",
+  "serviceField": {
+    "name": "service",
+    "label": "Occasion",
+    "placeholder": "Choose an occasion",
+    "otherOption": "Something else"
+  },
+  "rodoConsent": "I consent to the processing of my data to answer my request, as described in the",
+  "defaultFields": [
+    {
+      "name": "name",
+      "label": "Full name",
+      "type": "text",
+      "required": true,
+      "placeholder": "Alex Morgan",
+      "autoComplete": "name"
+    },
+    {
+      "name": "phone",
+      "label": "Phone",
+      "type": "tel",
+      "required": true,
+      "placeholder": "+48 600 000 000",
+      "autoComplete": "tel"
+    },
+    {
+      "name": "email",
+      "label": "Email",
+      "type": "email",
+      "required": false,
+      "placeholder": "alex@example.com",
+      "autoComplete": "email"
+    },
+    {
+      "name": "message",
+      "label": "Delivery address, date and wishes",
+      "type": "textarea",
+      "required": true,
+      "placeholder": "Street, district, delivery time and any note for the florist.",
+      "rows": 5
+    }
+  ]
+}

@@ -1,0 +1,242 @@
+---
+// Stopka Flory na szałwii. Gdy nad nią stoi blok kontaktu (też szałwia), łączy się z nim bez
+// zaokrąglenia; w pozostałych przypadkach sama zaczyna się zaokrągloną płaszczyzną z tulipanem.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+import FloraLogo from './FloraLogo.astro';
+import FloraIcon from './FloraIcon.astro';
+
+interface Props {
+  joined?: boolean;
+}
+
+const { joined = false } = Astro.props;
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const { footer, company } = getContent(locale);
+const phoneHref = `tel:${company.phone.replace(/\s+/g, '')}`;
+const year = new Date().getFullYear();
+const socials = Object.entries(company.socials ?? {}).filter(([, href]) => href);
+---
+
+<footer class:list={['ffoot', joined && 'ffoot--joined']}>
+  {!joined && <img class="ffoot__flower" src="/images/demo/flower-tulip-cutout.webp" alt="" width="200" height="300" loading="lazy" aria-hidden="true" />}
+  <div class="f-wrap ffoot__inner">
+    <div class="ffoot__brand">
+      <FloraLogo tone="cream" size="lg" />
+      <p>{footer.about}</p>
+      <p class="ffoot__rule"><FloraIcon name="truck" />{t('flora.deliveryRule')}</p>
+    </div>
+
+    <div class="ffoot__cols">
+      {footer.columns.map((col) => (
+        <nav aria-label={col.title}>
+          <h2>{col.title}</h2>
+          <ul>
+            {col.links.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+          </ul>
+        </nav>
+      ))}
+      <div class="ffoot__visit">
+        <h2>{footer.contactTitle}</h2>
+        <p>{company.address}<br />{company.zipCode} {company.city}</p>
+        <a href={phoneHref}>{company.phone}</a>
+        <a href={`mailto:${company.email}`}>{company.email}</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="f-wrap ffoot__word" aria-hidden="true">Flora</div>
+
+  <div class="f-wrap ffoot__base">
+    <p>© {year} {company.fullName}. {footer.copyrightText}</p>
+    {socials.length > 0 && (
+      <ul class="ffoot__socials">
+        {socials.map(([name, href]) => <li><a href={href} rel="noopener" target="_blank">{name === 'instagram' ? 'Instagram' : name === 'facebook' ? 'Facebook' : name}</a></li>)}
+      </ul>
+    )}
+    <p>{footer.attribution.prefix} <a href={footer.attribution.href} rel="noopener" target="_blank">{footer.attribution.linkLabel}</a></p>
+  </div>
+</footer>
+
+<style>
+  .ffoot {
+    position: relative;
+    margin-top: clamp(3rem, 6vw, 5rem);
+    padding-top: clamp(3.5rem, 6vw, 5.5rem);
+    background: var(--flora-sage);
+    color: var(--flora-ink);
+    border-radius: var(--flora-r-plane) var(--flora-r-plane) 0 0;
+  }
+
+  .ffoot--joined {
+    margin-top: 0;
+    border-radius: 0;
+    padding-top: clamp(2rem, 4vw, 3rem);
+  }
+
+  .ffoot__flower {
+    position: absolute;
+    right: clamp(1rem, 8vw, 9rem);
+    top: clamp(-7rem, -9vw, -4.5rem);
+    width: clamp(5.5rem, 9vw, 8.5rem);
+    height: auto;
+    transform: rotate(-12deg);
+    transform-origin: 50% 100%;
+    pointer-events: none;
+    animation: flora-sway 7s ease-in-out infinite alternate;
+  }
+
+  .ffoot__inner {
+    display: grid;
+    gap: 2.5rem;
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid rgba(44, 43, 41, 0.16);
+  }
+
+  .ffoot__brand {
+    display: grid;
+    gap: 1.1rem;
+    align-content: start;
+    max-width: 26rem;
+  }
+
+  .ffoot__brand :global(.flogo) {
+    justify-self: start;
+  }
+
+  .ffoot__brand p {
+    margin: 0;
+    color: var(--flora-ink-soft);
+    line-height: 1.6;
+  }
+
+  .ffoot__brand :global(.flogo__petals) {
+    fill: var(--flora-cream);
+  }
+
+  .ffoot .ffoot__rule {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    justify-self: start;
+    padding: 0.6rem 0.95rem;
+    border-radius: 999px;
+    background: var(--flora-cream);
+    color: var(--flora-ink);
+    font: 600 0.88rem/1.2 var(--flora-sans);
+  }
+
+  .ffoot__rule :global(svg) {
+    color: var(--flora-rose);
+  }
+
+  .ffoot__cols {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 1.5rem;
+  }
+
+  .ffoot h2 {
+    margin: 0 0 0.85rem;
+    font: 600 0.86rem/1.2 var(--flora-sans);
+    color: var(--flora-cream);
+  }
+
+  .ffoot ul {
+    display: grid;
+    gap: 0.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .ffoot a {
+    color: var(--flora-ink);
+    text-decoration: none;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    transition: background-size 0.4s var(--flora-ease);
+  }
+
+  .ffoot a:hover {
+    background-size: 100% 1px;
+  }
+
+  /* Na telefonie kontakt zajmuje cały wiersz, bo adres e-mail nie mieści się w połowie */
+  .ffoot__visit {
+    display: grid;
+    gap: 0.45rem;
+    align-content: start;
+    grid-column: 1 / -1;
+  }
+
+  .ffoot__visit p {
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  .ffoot__visit a {
+    justify-self: start;
+    font-weight: 600;
+  }
+
+  .ffoot__word {
+    font-family: var(--flora-serif);
+    font-size: clamp(6rem, 24vw, 21rem);
+    line-height: 0.78;
+    letter-spacing: -0.05em;
+    color: var(--flora-cream);
+    opacity: 0.9;
+    /* Optical alignment: the F has a wide side bearing at this size. */
+    margin-left: -0.045em;
+    padding-top: 2.5rem;
+    user-select: none;
+  }
+
+  .ffoot__base {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem 2rem;
+    padding-top: 1.5rem;
+    padding-bottom: 2rem;
+    font-size: 0.86rem;
+    color: var(--flora-ink-soft);
+  }
+
+  .ffoot__base p {
+    margin: 0;
+  }
+
+  .ffoot__socials {
+    display: flex !important;
+    gap: 1.25rem !important;
+  }
+
+  @media (min-width: 64rem) {
+    .ffoot__inner {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.8fr);
+      gap: 3rem;
+    }
+
+    .ffoot__cols {
+      grid-template-columns: repeat(3, minmax(0, 1fr)) max-content;
+    }
+
+    .ffoot__visit {
+      grid-column: auto;
+    }
+  }
+
+  @keyframes flora-sway {
+    from { transform: rotate(-12deg); }
+    to { transform: rotate(-6deg); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ffoot__flower {
+      animation: none;
+    }
+  }
+</style>

@@ -1,0 +1,32 @@
+{
+  "title": "We deliver across Szczecin, today",
+  "description": "Order by 2 PM and your bouquet reaches the door the same day, before 6 PM. Pick your district to see the price and the delivery window.",
+  "rule": "Order by 2 PM, delivered today by 6 PM",
+  "zones": [
+    {
+      "id": "centre",
+      "name": "Centre",
+      "districts": "Centrum, Śródmieście, Stare Miasto, Łasztownia, Nowe Miasto",
+      "price": "15 PLN",
+      "window": "10 AM to 6 PM"
+    },
+    {
+      "id": "west",
+      "name": "West and north",
+      "districts": "Pogodno, Turzyn, Niebuszewo, Gumieńce, Bukowo, Golęcin",
+      "price": "20 PLN",
+      "window": "12 PM to 6 PM"
+    },
+    {
+      "id": "east",
+      "name": "East and Dąbie",
+      "districts": "Dąbie, Podjuchy, Płonia, Żelechowa, Zdroje, Prawobrzeże",
+      "price": "25 PLN",
+      "window": "1 PM to 6 PM"
+    }
+  ],
+  "cta": {
+    "label": "Order with delivery",
+    "href": "/contact/"
+  }
+}

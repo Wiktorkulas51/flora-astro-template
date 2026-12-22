@@ -1,0 +1,18 @@
+{
+  "title": "Od zamówienia do drzwi, w trzech krokach.",
+  "description": "Znasz cenę i okno dostawy, zanim zapłacisz. Jeśli coś się zmieni, najpierw do Ciebie dzwonimy.",
+  "steps": [
+    {
+      "title": "Wybierz",
+      "description": "Wskaż bukiet albo opisz okazję. Podpowiemy trzy propozycje dopasowane do budżetu."
+    },
+    {
+      "title": "Potwierdź",
+      "description": "Potwierdzamy zamówienie telefonicznie albo mailem w ciągu godziny i sprawdzamy adres."
+    },
+    {
+      "title": "Dostarcz",
+      "description": "Florystka robi bukiet, a nasz kurier dowozi go w wybranym oknie czasowym."
+    }
+  ]
+}

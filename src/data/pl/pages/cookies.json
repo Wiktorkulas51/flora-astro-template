@@ -1,0 +1,24 @@
+{
+  "seo": {
+    "title": "Polityka cookies",
+    "description": "Jakich plików cookie używa strona Flora, po co je zapisujemy i jak zmienić swój wybór w każdej chwili. Pliki niezbędne nie wymagają zgody."
+  },
+  "label": "Cookies",
+  "tagline": "Prawne",
+  "title": "Polityka cookies.",
+  "lead": "Ta strona wyjaśnia, jakich plików cookie i podobnych technologii używa serwis oraz jak możesz nimi zarządzać.",
+  "sections": [
+    {
+      "heading": "Pliki niezbędne",
+      "body": "Serwis zapisuje niewielką ilość danych potrzebnych do zapamiętania Twojego wyboru cookie oraz pozycji w formularzu zamówienia. Te pliki nie wymagają zgody."
+    },
+    {
+      "heading": "Statystyki",
+      "body": "Za Twoją zgodą możemy mierzyć odwiedziny w formie zbiorczej, by zobaczyć, które strony pomagają w zamówieniu. Zgodę możesz w każdej chwili wycofać, usuwając pliki cookie w przeglądarce."
+    },
+    {
+      "heading": "Zmiana wyboru",
+      "body": "Możesz zaakceptować pliki, ograniczyć je do niezbędnych albo zmienić wybór w ustawieniach przeglądarki. Wyłączenie plików może sprawić, że część formularza zamówienia będzie działać mniej płynnie."
+    }
+  ]
+}

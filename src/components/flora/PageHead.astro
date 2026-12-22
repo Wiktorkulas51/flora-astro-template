@@ -1,0 +1,184 @@
+---
+// Nagłówek podstron Flory: okruszki, tytuł i wstęp na kremie, po prawej szałwiowe pole z dwiema
+// odbitkami zdjęć. Wariant „plain” (dokumenty prawne) zostaje sam tekst z wąską kolumną.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { routePath } from '@/i18n/routes';
+import { noOrphans } from '@/utils/typography';
+import FloraIcon from './FloraIcon.astro';
+
+type Crumb = { label: string; href?: string };
+type Photo = { src: string; alt: string };
+
+interface Props {
+  title: string;
+  lead: string;
+  crumbs: Crumb[];
+  photos?: Photo[];
+  note?: string;
+  cta?: { label: string; href: string };
+  variant?: 'collage' | 'plain';
+}
+
+const { title, lead, crumbs, photos = [], note, cta, variant = photos.length ? 'collage' : 'plain' } = Astro.props;
+const locale = getLocale(Astro);
+const { breadcrumbs } = getContent(locale);
+const trail: Crumb[] = [{ label: breadcrumbs.homeLabel, href: routePath('home', locale) }, ...crumbs];
+---
+
+<header class:list={['fpage', `fpage--${variant}`]}>
+  <div class="f-wrap fpage__grid">
+    <div class="fpage__copy">
+      <nav aria-label={breadcrumbs.ariaLabel}>
+        <ol class="fpage__crumbs">
+          {trail.map((crumb, index) => (
+            <li>
+              {crumb.href && index < trail.length - 1 ? <a href={crumb.href}>{crumb.label}</a> : <span aria-current="page">{crumb.label}</span>}
+            </li>
+          ))}
+        </ol>
+      </nav>
+      <h1 class="f-h1 fpage__title">{noOrphans(title)}</h1>
+      <p class="f-lead">{noOrphans(lead)}</p>
+      {cta && (
+        <a class="f-btn" href={cta.href}>
+          <span>{cta.label}</span>
+          <span class="f-btn__dot"><FloraIcon name="arrow" /></span>
+        </a>
+      )}
+    </div>
+
+    {variant === 'collage' && (
+      <div class="fpage__stage">
+        <div class="fpage__plane" aria-hidden="true"></div>
+        {photos.slice(0, 2).map((photo, index) => (
+          <figure class:list={['fpage__print', `fpage__print--${index + 1}`]}>
+            <div class="f-photo"><img src={photo.src} alt={photo.alt} width="1122" height="1402" loading={index === 0 ? 'eager' : 'lazy'} /></div>
+          </figure>
+        ))}
+        {note && <p class="f-tag fpage__note">{note}</p>}
+      </div>
+    )}
+  </div>
+</header>
+
+<style>
+  .fpage {
+    padding-top: clamp(1.25rem, 3vw, 2.5rem);
+    padding-bottom: clamp(3rem, 6vw, 5rem);
+  }
+
+  .fpage__grid {
+    display: grid;
+    gap: 3rem;
+  }
+
+  .fpage__copy {
+    display: grid;
+    gap: 1.3rem;
+    align-content: center;
+    justify-items: start;
+  }
+
+  .fpage__crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 0.86rem;
+    color: var(--flora-muted);
+  }
+
+  .fpage__crumbs li + li::before {
+    content: '';
+    display: inline-block;
+    width: 0.35rem;
+    height: 0.35rem;
+    margin-right: 0.45rem;
+    border-radius: 50%;
+    background: var(--flora-sage);
+    vertical-align: 0.12em;
+  }
+
+  .fpage__crumbs a {
+    color: var(--flora-ink);
+    text-decoration: none;
+  }
+
+  .fpage__crumbs a:hover {
+    color: var(--flora-rose-deep);
+  }
+
+  .fpage__title {
+    font-size: clamp(2.4rem, 1.6rem + 3.2vw, 4.6rem);
+    max-width: 15ch;
+  }
+
+  .fpage__stage {
+    position: relative;
+    min-height: clamp(20rem, 80vw, 28rem);
+  }
+
+  .fpage__plane {
+    position: absolute;
+    inset: 2rem 0 1.5rem 12%;
+    border-radius: var(--flora-r-plane);
+    background: var(--flora-sage);
+  }
+
+  .fpage__print {
+    position: absolute;
+    margin: 0;
+  }
+
+  .fpage__print .f-photo {
+    aspect-ratio: 4 / 5;
+    border: 0.4rem solid var(--flora-paper);
+    border-radius: 1.15rem;
+  }
+
+  .fpage__print--1 {
+    left: 2%;
+    top: 0;
+    width: 48%;
+    z-index: 2;
+    transform: rotate(-5deg);
+  }
+
+  .fpage__print--2 {
+    right: 6%;
+    top: 3.5rem;
+    width: 42%;
+    z-index: 1;
+    transform: rotate(6deg);
+  }
+
+  .fpage__note {
+    position: absolute;
+    right: 1rem;
+    bottom: 0;
+    z-index: 3;
+  }
+
+  .fpage--plain .fpage__title {
+    max-width: 20ch;
+  }
+
+  @media (min-width: 64rem) {
+    .fpage__grid {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: clamp(2rem, 5vw, 5rem);
+      align-items: center;
+    }
+
+    .fpage--plain .fpage__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .fpage__stage {
+      min-height: 29rem;
+    }
+  }
+</style>

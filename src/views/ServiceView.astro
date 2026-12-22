@@ -1,0 +1,44 @@
+---
+import Layout from '@layouts/Layout.astro';
+import PageHead from '@components/flora/PageHead.astro';
+import BouquetGrid from '@components/flora/BouquetGrid.astro';
+import InfoColumns from '@components/flora/InfoColumns.astro';
+import Reviews from '@components/flora/Reviews.astro';
+import OrderBlock from '@components/flora/OrderBlock.astro';
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { routePath } from '@/i18n/routes';
+
+// Każda okazja ma własną treść, a wszystkie korzystają z jednego układu i katalogu bukietów.
+const serviceViews = {
+  'service-one': { page: 'servicesServiceOnePage', occasion: 'birthday' },
+  'service-two': { page: 'servicesServiceTwoPage', occasion: 'love' },
+  'service-three': { page: 'servicesServiceThreePage', occasion: 'sympathy' },
+} as const;
+
+interface Props {
+  service: keyof typeof serviceViews;
+}
+
+const locale = getLocale(Astro);
+const content = getContent(locale);
+const { servicesPage, composer } = content;
+const view = serviceViews[Astro.props.service];
+const page = content[view.page];
+const bouquets = composer.bouquets.filter((item) => item.occasions.includes(view.occasion));
+const photos = bouquets.slice(0, 2).map((item) => ({ src: item.image.src, alt: item.image.alt }));
+---
+
+<Layout title={page.seo.title} description={page.seo.description} footerJoined>
+  <PageHead
+    title={page.title}
+    lead={page.lead}
+    crumbs={[{ label: servicesPage.label, href: routePath('services', locale) }, { label: page.label }]}
+    photos={photos}
+    note={page.heroImage?.note}
+  />
+  <BouquetGrid occasion={view.occasion} />
+  <InfoColumns sections={page.sections} />
+  <Reviews />
+  <OrderBlock />
+</Layout>

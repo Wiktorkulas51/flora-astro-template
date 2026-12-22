@@ -1,0 +1,32 @@
+{
+  "seo": {
+    "title": "Bukiety urodzinowe",
+    "description": "Bukiety urodzinowe w Szczecinie od 89 zł. Zamów do 14:00, a dowieziemy dziś przed 18:00 w centrum, na zachodzie lub na wschodzie miasta."
+  },
+  "label": "Urodziny",
+  "heroImage": {
+    "alt": "Bukiet żółtych gerber i słoneczników na urodziny",
+    "note": "Od 89 zł, dostawa tego samego dnia"
+  },
+  "tagline": "Okazje, urodziny",
+  "title": "Bukiety urodzinowe, które przychodzą tego samego dnia.",
+  "lead": "Żywe kolory, kartka z Twoimi słowami i okno dostawy, które wybierzesz. Większość bukietów urodzinowych mamy w ofercie na dziś, więc możesz zamówić od razu.",
+  "sections": [
+    {
+      "heading": "Wybierz nastrój",
+      "body": "Słoneczna żółć na pogodny dzień, pastelowe piwonie na spokojne świętowanie albo koszyk polnych kwiatów dla kogoś, kto kocha wieś."
+    },
+    {
+      "heading": "Dostawa tego samego dnia",
+      "body": "Zamów do 14:00, a bukiet dotrze pod drzwi przed 18:00 w centrum, na zachodzie albo na wschodzie Szczecina. Cenę dostawy widzisz przed płatnością."
+    },
+    {
+      "heading": "Kartka i życzenia",
+      "body": "Wpisz wiadomość w formularzu zamówienia, a florystka dołączy kartkę. Jeśli chcesz zrobić niespodziankę, podaj numer telefonu osoby, która odbierze bukiet."
+    }
+  ],
+  "cta": {
+    "label": "Zamów bukiet urodzinowy",
+    "href": "/contact/"
+  }
+}

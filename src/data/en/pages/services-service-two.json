@@ -1,0 +1,32 @@
+{
+  "seo": {
+    "title": "Love and apology bouquets",
+    "description": "Roses, peonies and tulips for love and apologies in Szczecin, from 69 PLN, with a card. Same-day delivery when you order by 2 PM."
+  },
+  "label": "Love",
+  "heroImage": {
+    "alt": "Red roses wrapped in cream paper",
+    "note": "From 69 PLN, card included"
+  },
+  "tagline": "Occasions, love",
+  "title": "Say it with flowers, today or any Tuesday.",
+  "lead": "Roses for a declaration, soft tulips for a sorry, or the Pink Mix for a surprise. Every bouquet can carry a short card with your words.",
+  "sections": [
+    {
+      "heading": "Roses and peonies",
+      "body": "Fifteen red roses or pastel peonies in paper, for the moments that need a big gesture."
+    },
+    {
+      "heading": "Small and sincere",
+      "body": "Spring tulips in a simple bouquet are often the best apology. They are fresh, affordable and easy to send on a working day."
+    },
+    {
+      "heading": "Card with your words",
+      "body": "Send us the text in the order form and we write it by hand, or leave the card blank if you prefer to write it yourself."
+    }
+  ],
+  "cta": {
+    "label": "Order love flowers",
+    "href": "/contact/"
+  }
+}

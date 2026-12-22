@@ -1,0 +1,31 @@
+{
+  "seo": {
+    "title": "Śluby i wydarzenia",
+    "description": "Dekoracje kwiatowe na śluby w Szczecinie: łuk, stoły i sala. Napisz datę i miejsce, a w ciągu dwóch dni roboczych przygotujemy wycenę."
+  },
+  "label": "Śluby",
+  "heroImage": {
+    "alt": "Sala weselna udekorowana kwiatami w polskim dworku"
+  },
+  "tagline": "Śluby i wydarzenia",
+  "title": "Kwiaty na wesele, od łuku po ostatni stół.",
+  "lead": "Dekorujemy śluby, chrzciny i wydarzenia firmowe w Szczecinie i okolicy. Napisz datę i miejsce, a w ciągu dwóch dni roboczych przygotujemy wycenę.",
+  "sections": [
+    {
+      "heading": "Ceremonia",
+      "body": "Łuk, nawa i bukiety dla pary oraz świadkowych. Przed ślubem odwiedzamy miejsce, by sprawdzić światło i przestrzeń."
+    },
+    {
+      "heading": "Przyjęcie",
+      "body": "Kompozycje centralne na każdy stół, niskie wazony, które nie zasłaniają widoku, i świece, które ładnie wyglądają w wieczornym świetle."
+    },
+    {
+      "heading": "Planowanie razem z Wami",
+      "body": "Ustalamy kolory i budżet na jednym spotkaniu, a potem wysyłamy tablicę inspiracji i stałą wycenę. Zmiany są możliwe do dwóch tygodni przed ślubem."
+    }
+  ],
+  "cta": {
+    "label": "Poproś o wycenę na wesele",
+    "href": "/contact/"
+  }
+}

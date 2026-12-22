@@ -1,0 +1,32 @@
+{
+  "seo": {
+    "title": "Bukiety na miłość i przeprosiny",
+    "description": "Róże, piwonie i tulipany na miłość i przeprosiny w Szczecinie, od 69 zł, z kartką. Dostawa tego samego dnia, gdy zamówisz do 14:00."
+  },
+  "label": "Miłość",
+  "heroImage": {
+    "alt": "Czerwone róże owinięte w kremowy papier",
+    "note": "Od 69 zł, kartka w cenie"
+  },
+  "tagline": "Okazje, miłość",
+  "title": "Powiedz to kwiatami, dziś albo w zwykły wtorek.",
+  "lead": "Róże na wyznanie, delikatne tulipany na przeprosiny albo różowy mix na niespodziankę. Każdy bukiet może nieść krótką kartkę z Twoimi słowami.",
+  "sections": [
+    {
+      "heading": "Róże i piwonie",
+      "body": "Piętnaście czerwonych róż albo pastelowe piwonie w papierze, na chwile, które wymagają wielkiego gestu."
+    },
+    {
+      "heading": "Mały i szczery",
+      "body": "Wiosenne tulipany w prostym bukiecie to często najlepsze przeprosiny. Są świeże, w przystępnej cenie i łatwo je wysłać w dzień roboczy."
+    },
+    {
+      "heading": "Kartka z Twoimi słowami",
+      "body": "Podaj tekst w formularzu zamówienia, a napiszemy go ręcznie, albo zostaw kartkę pustą, jeśli wolisz napisać ją sam."
+    }
+  ],
+  "cta": {
+    "label": "Zamów kwiaty na miłość",
+    "href": "/contact/"
+  }
+}

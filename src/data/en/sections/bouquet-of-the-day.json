@@ -1,0 +1,16 @@
+{
+  "title": "Bouquet of the day: Pink Mix",
+  "description": "One bouquet we make fresh every morning. When it is sold out, the next one is ready the next day.",
+  "name": "Pink Mix",
+  "flowers": "Pink roses, eucalyptus, scabiosa",
+  "price": "139 PLN",
+  "availableUntil": "Available until 4 PM today",
+  "image": {
+    "src": "/images/demo/bouquet-07.webp",
+    "alt": "Bouquet of pink roses and carnations with eucalyptus"
+  },
+  "cta": {
+    "label": "Order this bouquet",
+    "href": "/contact/"
+  }
+}

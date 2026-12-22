@@ -1,0 +1,171 @@
+---
+// Opinie: duża ocena w Spectral po lewej, sześć opinii w trzech kolumnach o różnej wysokości.
+// Jedna opinia wyróżniona tłem w różu, żeby rząd nie był jednolity.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { noOrphans } from '@/utils/typography';
+import FloraIcon from './FloraIcon.astro';
+
+const locale = getLocale(Astro);
+const { testimonials } = getContent(locale);
+---
+
+<section class="f-section frev" id="reviews">
+  <div class="f-wrap frev__grid">
+    <div class="frev__score">
+      <h2 class="f-h2">{noOrphans(testimonials.title)}</h2>
+      <p class="frev__big">{testimonials.rating.score.replace('.', locale === 'pl' ? ',' : '.')}</p>
+      <span class="f-stars" aria-hidden="true">{[0, 1, 2, 3, 4].map(() => <FloraIcon name="star" />)}</span>
+      <p class="frev__label">{testimonials.rating.label}</p>
+    </div>
+
+    <ul class="frev__list">
+      {testimonials.items.map((item, index) => (
+        <li class:list={['frev__item', index === 1 && 'is-featured']}>
+          <span class="f-stars" aria-hidden="true">{[0, 1, 2, 3, 4].map(() => <FloraIcon name="star" />)}</span>
+          <blockquote>{noOrphans(item.quote)}</blockquote>
+          <div class="frev__who">
+            <img class="frev__face" src={item.avatar} alt="" width="40" height="40" loading="lazy" decoding="async" />
+            <span>
+              <strong>{item.author}</strong>
+              <span>{item.role}</span>
+            </span>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .frev__grid {
+    display: grid;
+    gap: 3rem;
+  }
+
+  .frev__score {
+    display: grid;
+    gap: 0.6rem;
+    align-content: start;
+    justify-items: start;
+  }
+
+  .frev__score .f-h2 {
+    margin-bottom: 1rem;
+  }
+
+  .frev__big {
+    margin: 0;
+    font-family: var(--flora-serif);
+    font-size: clamp(5rem, 4rem + 4vw, 8rem);
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    color: var(--flora-rose);
+  }
+
+  .frev__score .f-stars svg {
+    width: 1.3rem;
+    height: 1.3rem;
+  }
+
+  /* Pointing at a review makes its five stars pop one after another, a small nod to the rating. */
+  .frev__item:hover .f-stars :global(svg) {
+    animation: frev-star 0.5s var(--flora-ease) both;
+  }
+
+  .frev__item:hover .f-stars :global(svg:nth-child(2)) { animation-delay: 0.07s; }
+  .frev__item:hover .f-stars :global(svg:nth-child(3)) { animation-delay: 0.14s; }
+  .frev__item:hover .f-stars :global(svg:nth-child(4)) { animation-delay: 0.21s; }
+  .frev__item:hover .f-stars :global(svg:nth-child(5)) { animation-delay: 0.28s; }
+
+  @keyframes frev-star {
+    45% {
+      scale: 1.35;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .frev__item:hover .f-stars :global(svg) {
+      animation: none;
+    }
+  }
+
+  .frev__label {
+    margin: 0;
+    color: var(--flora-muted);
+  }
+
+  .frev__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    columns: 1;
+    column-gap: 1.1rem;
+  }
+
+  .frev__item {
+    display: grid;
+    gap: 1rem;
+    break-inside: avoid;
+    margin-bottom: 1.1rem;
+    padding: 1.5rem;
+    border-radius: var(--flora-r-card);
+    background: var(--flora-paper);
+  }
+
+  .frev__item.is-featured {
+    background: var(--flora-blush);
+  }
+
+  .frev__item blockquote {
+    margin: 0;
+    font-family: var(--flora-serif);
+    font-size: 1.12rem;
+    line-height: 1.55;
+  }
+
+  .frev__who {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    font-size: 0.86rem;
+  }
+
+  .frev__who > span:last-child {
+    display: grid;
+    gap: 0.1rem;
+    color: var(--flora-muted);
+  }
+
+  .frev__who strong {
+    color: var(--flora-ink);
+  }
+
+  .frev__face {
+    display: block;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    object-fit: cover;
+    flex: none;
+  }
+
+  @media (min-width: 48rem) {
+    .frev__list {
+      columns: 2;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .frev__grid {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 2fr);
+      gap: clamp(3rem, 5vw, 5rem);
+    }
+
+    .frev__score {
+      position: sticky;
+      top: 7rem;
+      align-self: start;
+    }
+  }
+</style>

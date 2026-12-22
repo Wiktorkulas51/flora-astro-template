@@ -1,0 +1,162 @@
+---
+// Blok zamówienia na szałwii, łączy się ze stopką. Po lewej kontakt i odbitka pracowni,
+// po prawej formularz, do którego trafia wybór z „Skomponuj bukiet”.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+import { noOrphans } from '@/utils/typography';
+import FloraIcon from './FloraIcon.astro';
+import FloraForm from './FloraForm.astro';
+
+interface Props {
+  title?: string;
+  intro?: string;
+}
+
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const { formMessages: m, company } = getContent(locale);
+const { title = m.heading, intro = m.intro } = Astro.props;
+const phoneHref = `tel:${company.phone.replace(/\s+/g, '')}`;
+const hours = (company.hours ?? '').split(/\.\s+/).map((line) => line.replace(/\.$/, '')).filter(Boolean);
+---
+
+<section class="ford" id="order">
+  <div class="f-wrap ford__grid">
+    <div class="ford__info">
+      <h2 class="f-h2">{noOrphans(title)}</h2>
+      <p class="f-lead">{noOrphans(intro ?? "")}</p>
+
+      <dl class="ford__facts">
+        <div>
+          <dt><FloraIcon name="phone" />{t('flora.callToOrder')}</dt>
+          <dd><a href={phoneHref}>{company.phone}</a></dd>
+        </div>
+        <div>
+          <dt><FloraIcon name="mail" />{t('flora.emailTitle')}</dt>
+          <dd><a href={`mailto:${company.email}`}>{company.email}</a></dd>
+        </div>
+        <div>
+          <dt><FloraIcon name="pin" />{t('flora.studioTitle')}</dt>
+          <dd>{company.address}, {company.zipCode} {company.city}</dd>
+        </div>
+        <div>
+          <dt><FloraIcon name="clock" />{t('flora.hoursTitle')}</dt>
+          <dd>{hours.map((line) => <span>{line}</span>)}</dd>
+        </div>
+      </dl>
+
+      <figure class="ford__print">
+        <div class="f-photo"><img src="/images/demo/studio-interior.webp" alt="" width="1536" height="1024" loading="lazy" /></div>
+      </figure>
+    </div>
+
+    <div class="ford__card">
+      <FloraForm kind="order" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .ford {
+    position: relative;
+    margin-top: clamp(2rem, 4vw, 3rem);
+    padding-top: clamp(4rem, 7vw, 6.5rem);
+    padding-bottom: clamp(2rem, 4vw, 3rem);
+    background: var(--flora-sage);
+    border-radius: var(--flora-r-plane) var(--flora-r-plane) 0 0;
+  }
+
+  .ford__grid {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .ford__info {
+    display: grid;
+    gap: 1.4rem;
+    align-content: start;
+  }
+
+  .ford__info .f-lead {
+    color: var(--flora-ink-soft);
+  }
+
+  .ford__facts {
+    display: grid;
+    gap: 1.1rem;
+    margin: 0.5rem 0 0;
+  }
+
+  .ford__facts div {
+    display: grid;
+    gap: 0.3rem;
+    padding-bottom: 1.1rem;
+    border-bottom: 1px solid rgba(44, 43, 41, 0.16);
+  }
+
+  .ford__facts dt {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--flora-ink-soft);
+  }
+
+  .ford__facts dt :global(svg) {
+    width: 1.05rem;
+    height: 1.05rem;
+  }
+
+  .ford__facts dd {
+    display: grid;
+    gap: 0.15rem;
+    margin: 0;
+    font-family: var(--flora-serif);
+    font-size: 1.3rem;
+    line-height: 1.3;
+  }
+
+  .ford__facts a {
+    color: var(--flora-ink);
+    text-decoration: none;
+  }
+
+  .ford__facts a:hover {
+    color: var(--flora-cream);
+  }
+
+  .ford__print {
+    display: none;
+    margin: 0;
+  }
+
+  .ford__card {
+    padding: clamp(1.4rem, 3vw, 2.5rem);
+    border-radius: var(--flora-r-plane);
+    background: var(--flora-paper);
+    box-shadow: 0 2rem 3rem -2rem rgba(30, 45, 30, 0.45);
+  }
+
+  @media (min-width: 64rem) {
+    .ford__grid {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: clamp(3rem, 6vw, 6rem);
+      align-items: start;
+    }
+
+    .ford__print {
+      display: block;
+      width: 15rem;
+      transform: rotate(-4deg);
+      margin-top: 0.5rem;
+    }
+
+    .ford__print .f-photo {
+      aspect-ratio: 3 / 2;
+      border: 0.35rem solid var(--flora-paper);
+      border-radius: 1rem;
+    }
+  }
+</style>

@@ -1,0 +1,12 @@
+{
+  "defaultTitle": "Flora Pracownia Kwiatów | Kwiaty na dziś, Szczecin",
+  "defaultDescription": "Pracownia kwiatów w Szczecinie. Bukiety na urodziny, miłość, kondolencje i do biur, dostawa tego samego dnia, gdy zamówisz do 14:00.",
+  "defaultOgImage": "/og-flora.webp",
+  "index": false,
+  "follow": false,
+  "analytics": {
+    "googleAnalyticsId": "",
+    "googleTagManagerId": "",
+    "clarityId": ""
+  }
+}

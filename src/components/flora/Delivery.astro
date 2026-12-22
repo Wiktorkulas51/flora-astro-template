@@ -1,0 +1,395 @@
+---
+// Dostawa po Szczecinie: lista stref i uproszczona mapka SVG (Odra, Dąbie, trzy strefy).
+// Wybór strefy na liście albo na mapie podświetla ją w obu miejscach.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+import { noOrphans } from '@/utils/typography';
+import FloraIcon from './FloraIcon.astro';
+
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const { delivery: d } = getContent(locale);
+const [centre, west, east] = d.zones;
+---
+
+<section class="f-section fdel" id="delivery" data-delivery>
+  <div class="f-wrap fdel__grid">
+    <div class="fdel__copy">
+      <h2 class="f-h2">{noOrphans(d.title)}</h2>
+      <p class="f-lead">{noOrphans(d.description)}</p>
+
+      <ul class="fdel__zones" role="list">
+        {d.zones.map((zone, index) => (
+          <li>
+            <button type="button" class:list={['fdel__zone', index === 0 && 'is-active']} data-zone={zone.id} aria-pressed={index === 0 ? 'true' : 'false'}>
+              <span class:list={['fdel__swatch', `fdel__swatch--${index + 1}`]} aria-hidden="true"></span>
+              <span class="fdel__zone-main">
+                <span class="fdel__zone-name">{zone.name}</span>
+                <span class="fdel__zone-districts">{zone.districts}</span>
+              </span>
+              <span class="fdel__zone-meta">
+                <span class="f-price">{zone.price}</span>
+                <span>{zone.window}</span>
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
+
+      <div class="fdel__foot">
+        <a class="f-btn" href={d.cta.href}>
+          <span>{d.cta.label}</span>
+          <span class="f-btn__dot"><FloraIcon name="arrow" /></span>
+        </a>
+        <p class="fdel__rule"><FloraIcon name="clock" />{d.rule}</p>
+      </div>
+    </div>
+
+    <figure class="fdel__map">
+      <svg viewBox="0 0 560 520" role="img" aria-label={t('flora.zoneHint')}>
+        <rect class="fdel__ground" x="0" y="0" width="560" height="520" rx="28" />
+        <!-- Strefa zachód i północ -->
+        <path class="fdel__area fdel__area--2" data-zone-area={west?.id} d="M60 120 C 90 60, 210 40, 290 70 L 300 120 C 285 170, 300 230, 296 300 C 292 370, 300 420, 290 470 C 210 490, 110 470, 70 410 C 30 340, 34 190, 60 120 Z" />
+        <!-- Strefa wschód i Dąbie -->
+        <path class="fdel__area fdel__area--3" data-zone-area={east?.id} d="M330 90 C 400 70, 480 100, 515 160 C 540 230, 530 350, 500 420 C 470 470, 400 490, 335 470 C 345 400, 342 320, 340 250 C 338 190, 336 140, 330 90 Z" />
+        <!-- Ulice: kilka głównych arterii, żeby kształty czytały się jak plan miasta -->
+        <g class="fdel__roads" aria-hidden="true">
+          <path d="M236 252 C 200 200, 150 150, 70 110" />
+          <path d="M236 252 C 170 260, 110 270, 40 300" />
+          <path d="M236 252 C 220 320, 200 400, 170 490" />
+          <path d="M236 252 C 250 180, 262 110, 270 30" />
+          <path d="M236 252 C 300 250, 380 240, 540 230" />
+          <path d="M236 252 C 300 300, 380 360, 470 470" />
+          <path d="M120 140 C 140 220, 140 330, 110 430" />
+          <path d="M360 120 C 400 200, 410 330, 380 460" />
+          <path d="M60 210 C 150 205, 220 190, 300 150" />
+          <path d="M80 380 C 160 360, 240 360, 300 400" />
+        </g>
+        <!-- Strefa centrum -->
+        <path class="fdel__area fdel__area--1" data-zone-area={centre?.id} d="M180 190 C 215 160, 280 165, 300 200 C 318 240, 310 300, 285 325 C 250 355, 195 345, 172 310 C 150 275, 152 220, 180 190 Z" />
+        <!-- Odra i jezioro Dąbie -->
+        <path class="fdel__river" d="M318 20 C 300 90, 330 140, 312 200 C 296 255, 322 300, 314 360 C 306 420, 326 460, 318 510" />
+        <path class="fdel__lake" d="M440 200 C 470 185, 505 205, 508 245 C 512 290, 490 330, 462 335 C 432 338, 418 300, 420 260 C 421 230, 425 210, 440 200 Z" />
+        <text class="fdel__label" x="150" y="420">{west?.name}</text>
+        <text class="fdel__label" x="370" y="430">{east?.name}</text>
+        <text class="fdel__label fdel__label--water" x="448" y="270">Dąbie</text>
+        <text class="fdel__label fdel__label--water" x="326" y="60">Odra</text>
+        <!-- Pracownia -->
+        <g class="fdel__pin" transform="translate(236 252)">
+          <circle r="22" />
+          <path d="M0 -9 C 4 -9, 6 -5, 0 0 C -6 -5, -4 -9, 0 -9 Z M9 0 C 9 4, 5 6, 0 0 C 5 -6, 9 -4, 9 0 Z M0 9 C -4 9, -6 5, 0 0 C 6 5, 4 9, 0 9 Z M-9 0 C -9 -4, -5 -6, 0 0 C -5 6, -9 4, -9 0 Z" />
+        </g>
+        <text class="fdel__label fdel__label--studio" x="236" y="300" text-anchor="middle">Flora</text>
+      </svg>
+      <figcaption class="fdel__card" data-zone-card aria-live="polite">
+        <span class="fdel__card-icon"><FloraIcon name="truck" /></span>
+        <span>
+          <strong data-zone-name>{centre?.name}</strong>
+          <span><span data-zone-price>{centre?.price}</span>, <span data-zone-window>{centre?.window}</span></span>
+        </span>
+      </figcaption>
+    </figure>
+  </div>
+  <script type="application/json" data-zones set:html={JSON.stringify(d.zones)} />
+</section>
+
+<script>
+  const setup = () => {
+    const root = document.querySelector<HTMLElement>('[data-delivery]');
+    if (!root || root.dataset.ready) return;
+    root.dataset.ready = '1';
+    const zones = JSON.parse(root.querySelector('[data-zones]')?.textContent ?? '[]') as { id: string; name: string; price: string; window: string }[];
+    const select = (id: string) => {
+      const zone = zones.find((item) => item.id === id);
+      if (!zone) return;
+      root.querySelectorAll<HTMLElement>('[data-zone]').forEach((button) => {
+        const on = button.dataset.zone === id;
+        button.classList.toggle('is-active', on);
+        button.setAttribute('aria-pressed', String(on));
+      });
+      root.querySelectorAll<SVGElement>('[data-zone-area]').forEach((area) => area.classList.toggle('is-active', area.dataset.zoneArea === id));
+      root.querySelector('[data-zone-name]')!.textContent = zone.name;
+      root.querySelector('[data-zone-price]')!.textContent = zone.price;
+      root.querySelector('[data-zone-window]')!.textContent = zone.window;
+      // Restart the swap animation so the card visibly answers each new zone, not only the first one.
+      const card = root.querySelector<HTMLElement>('[data-zone-card]');
+      if (card && card.dataset.zoneShown && card.dataset.zoneShown !== id) {
+        card.classList.remove('is-swapped');
+        void card.offsetWidth;
+        card.classList.add('is-swapped');
+      }
+      if (card) card.dataset.zoneShown = id;
+    };
+    root.addEventListener('click', (event) => {
+      const target = (event.target as Element).closest<HTMLElement | SVGElement>('[data-zone], [data-zone-area]');
+      if (!target) return;
+      select((target as HTMLElement).dataset.zone ?? (target as SVGElement).dataset.zoneArea ?? '');
+    });
+    root.querySelectorAll<SVGElement>('[data-zone-area]').forEach((area) => {
+      area.addEventListener('mouseenter', () => select(area.dataset.zoneArea ?? ''));
+    });
+    select(zones[0]?.id ?? '');
+  };
+  setup();
+  document.addEventListener('astro:page-load', setup);
+</script>
+
+<style>
+  .fdel__grid {
+    display: grid;
+    gap: 3rem;
+  }
+
+  .fdel__copy {
+    display: grid;
+    gap: 1.4rem;
+    align-content: start;
+  }
+
+  .fdel__zones {
+    display: grid;
+    gap: 0;
+    list-style: none;
+    margin: 0.6rem 0 0;
+    padding: 0;
+    border-top: 1px solid var(--flora-line);
+  }
+
+  .fdel__zone {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 1rem;
+    align-items: center;
+    width: 100%;
+    padding: 1.05rem 0.8rem;
+    border: 0;
+    border-bottom: 1px solid var(--flora-line);
+    background: transparent;
+    color: var(--flora-ink);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.35s var(--flora-ease);
+  }
+
+  .fdel__zone:hover {
+    background: rgba(255, 255, 255, 0.55);
+  }
+
+  .fdel__zone.is-active {
+    background: var(--flora-paper);
+  }
+
+  .fdel__swatch {
+    width: 0.9rem;
+    height: 0.9rem;
+    border-radius: 50%;
+  }
+
+  .fdel__swatch--1 { background: var(--flora-rose); }
+  .fdel__swatch--2 { background: var(--flora-sage); }
+  .fdel__swatch--3 { background: var(--flora-sage-deep); }
+
+  .fdel__zone-main {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .fdel__zone-name {
+    font-family: var(--flora-serif);
+    font-size: 1.3rem;
+    line-height: 1.15;
+  }
+
+  .fdel__zone-districts {
+    font-size: 0.86rem;
+    line-height: 1.45;
+    color: var(--flora-muted);
+  }
+
+  .fdel__zone-meta {
+    display: grid;
+    gap: 0.25rem;
+    justify-items: end;
+    font-size: 0.82rem;
+    color: var(--flora-muted);
+    white-space: nowrap;
+  }
+
+  .fdel__zone-meta .f-price {
+    font-size: 1.25rem;
+    color: var(--flora-rose-deep);
+  }
+
+  .fdel__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+    margin-top: 0.6rem;
+  }
+
+  .fdel__rule {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    font-weight: 600;
+    font-size: 0.92rem;
+  }
+
+  .fdel__rule :global(svg) {
+    color: var(--flora-rose);
+  }
+
+  .fdel__map {
+    position: relative;
+    margin: 0;
+  }
+
+  .fdel__map svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .fdel__ground {
+    fill: var(--flora-cream-deep);
+  }
+
+  .fdel__area {
+    cursor: pointer;
+    stroke: var(--flora-cream);
+    stroke-width: 5;
+    stroke-linejoin: round;
+    transition: fill 0.4s var(--flora-ease), opacity 0.4s var(--flora-ease);
+  }
+
+  .fdel__area--1 { fill: var(--flora-blush); }
+  .fdel__area--2 { fill: var(--flora-sage-tint); }
+  .fdel__area--3 { fill: #cfdccb; }
+
+  .fdel__area--1.is-active { fill: var(--flora-rose); }
+  .fdel__area--2.is-active { fill: var(--flora-sage); }
+  .fdel__area--3.is-active { fill: var(--flora-sage-deep); }
+
+  .fdel__roads path {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.75);
+    stroke-width: 3;
+    stroke-linecap: round;
+    pointer-events: none;
+  }
+
+  .fdel__river {
+    fill: none;
+    stroke: #a9c2c6;
+    stroke-width: 14;
+    stroke-linecap: round;
+    pointer-events: none;
+  }
+
+  .fdel__lake {
+    fill: #a9c2c6;
+    pointer-events: none;
+  }
+
+  .fdel__label {
+    font: 600 15px var(--flora-sans);
+    fill: var(--flora-ink);
+    pointer-events: none;
+  }
+
+  .fdel__label--water {
+    font: italic 400 15px var(--flora-serif);
+    fill: #4d6d72;
+  }
+
+  .fdel__label--studio {
+    font: 500 17px var(--flora-serif);
+    fill: var(--flora-cream);
+  }
+
+  .fdel__pin circle {
+    fill: var(--flora-ink);
+  }
+
+  .fdel__pin path {
+    fill: var(--flora-cream);
+  }
+
+  .fdel__card {
+    position: absolute;
+    left: 1rem;
+    top: 1rem;
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    padding: 0.75rem 1rem 0.75rem 0.75rem;
+    border-radius: var(--flora-r-card);
+    background: var(--flora-paper);
+    box-shadow: var(--flora-shadow-card);
+    font-size: 0.88rem;
+  }
+
+  .fdel__card > span:last-child {
+    display: grid;
+    gap: 0.15rem;
+    color: var(--flora-muted);
+  }
+
+  .fdel__card strong {
+    font-family: var(--flora-serif);
+    font-weight: 500;
+    font-size: 1.1rem;
+    color: var(--flora-ink);
+  }
+
+  .fdel__card-icon {
+    display: grid;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 50%;
+    background: var(--flora-sage-tint);
+    color: var(--flora-sage-deep);
+  }
+
+  /* A new zone slides the card text in and nudges the courier van forward, so the price change is noticed. */
+  .fdel__card:global(.is-swapped) > span:last-child {
+    animation: fdel-text-in 0.45s var(--flora-ease);
+  }
+
+  .fdel__card:global(.is-swapped) .fdel__card-icon :global(svg) {
+    animation: fdel-van 0.6s var(--flora-ease);
+  }
+
+  @keyframes fdel-text-in {
+    from {
+      opacity: 0;
+      translate: 0 0.4rem;
+    }
+  }
+
+  @keyframes fdel-van {
+    40% {
+      translate: 0.3rem 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fdel__card:global(.is-swapped) > span:last-child,
+    .fdel__card:global(.is-swapped) .fdel__card-icon :global(svg) {
+      animation: none;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .fdel__grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      gap: clamp(3rem, 6vw, 6rem);
+      align-items: center;
+    }
+  }
+</style>

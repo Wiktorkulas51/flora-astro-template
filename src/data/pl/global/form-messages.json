@@ -1,0 +1,61 @@
+{
+  "submitLabel": "Wyślij zamówienie",
+  "submittingLabel": "Wysyłanie...",
+  "loadingTitle": "Wysyłamy Twoje zapytanie",
+  "loadingMessage": "Chwila cierpliwości, formularz jest właśnie wysyłany.",
+  "successTitle": "Zapytanie przyjęte",
+  "errorTitle": "Nie udało się wysłać zapytania",
+  "resetLabel": "Wyślij kolejne zapytanie",
+  "retryLabel": "Spróbuj ponownie",
+  "successMessage": "Dziękujemy. Potwierdzimy zamówienie telefonicznie albo mailem w ciągu godziny w dni robocze.",
+  "errorMessage": "Coś poszło nie tak. Zadzwoń do nas pod numer +48 91 421 77 35.",
+  "networkError": "Wystąpił błąd sieci. Sprawdź połączenie i spróbuj ponownie.",
+  "privacyNote": "Wysyłając formularz, zgadzasz się na przetwarzanie danych, aby odpowiedzieć na zapytanie, zgodnie z polityką prywatności.",
+  "privacyLinkLabel": "polityką prywatności",
+  "privacyHref": "/privacy-policy/",
+  "heading": "Zamów lub zapytaj o bukiet",
+  "intro": "Napisz, na jaką okazję, w jakim dniu i pod jaki adres. Potwierdzimy w ciągu godziny w dni robocze.",
+  "endpoint": "",
+  "demoMessage": "Ten formularz jeszcze nie wysyła danych. Zostanie podłączony do skrzynki pracowni po uruchomieniu strony.",
+  "serviceField": {
+    "name": "service",
+    "label": "Okazja",
+    "placeholder": "Wybierz okazję",
+    "otherOption": "Inna okazja"
+  },
+  "rodoConsent": "Wyrażam zgodę na przetwarzanie moich danych, aby odpowiedzieć na zapytanie, zgodnie z",
+  "defaultFields": [
+    {
+      "name": "name",
+      "label": "Imię i nazwisko",
+      "type": "text",
+      "required": true,
+      "placeholder": "Alicja Nowak",
+      "autoComplete": "name"
+    },
+    {
+      "name": "phone",
+      "label": "Telefon",
+      "type": "tel",
+      "required": true,
+      "placeholder": "+48 600 000 000",
+      "autoComplete": "tel"
+    },
+    {
+      "name": "email",
+      "label": "E-mail",
+      "type": "email",
+      "required": false,
+      "placeholder": "alicja@example.com",
+      "autoComplete": "email"
+    },
+    {
+      "name": "message",
+      "label": "Adres dostawy, termin i życzenia",
+      "type": "textarea",
+      "required": true,
+      "placeholder": "Ulica, dzielnica, godzina dostawy i uwagi dla florystki.",
+      "rows": 5
+    }
+  ]
+}

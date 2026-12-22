@@ -1,0 +1,319 @@
+/* Flora: tokeny i wspólne klocki. */
+:root {
+  --flora-rose: #b8325a;
+  --flora-rose-deep: #8f2445;
+  --flora-blush: #f5dfe3;
+  --flora-sage: #8ba888;
+  --flora-sage-deep: #4f6b4d;
+  --flora-sage-tint: #dfe8db;
+  --flora-cream: #fbf6ef;
+  --flora-cream-deep: #f3eadd;
+  --flora-paper: #ffffff;
+  --flora-ink: #2c2b29;
+  --flora-ink-soft: #3a3936;
+  --flora-muted: #6e6a63;
+  --flora-on-dark: #fbf6ef;
+  --flora-on-dark-muted: #c9c3b8;
+  --flora-line: rgba(44, 43, 41, 0.12);
+
+  --flora-serif: "Spectral", Georgia, serif;
+  --flora-sans: "Hanken Grotesk Variable", "Hanken Grotesk", sans-serif;
+
+  --flora-gutter: clamp(1.15rem, 3.6vw, 3rem);
+  --flora-max: 84rem;
+  --flora-r-plane: clamp(1.5rem, 2.6vw, 2rem);
+  --flora-r-card: 1.125rem;
+  --flora-r-small: 0.75rem;
+  --flora-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --flora-shadow-photo: 0 1.4rem 2.6rem -1.4rem rgba(60, 30, 36, 0.38), 0 0.3rem 0.8rem -0.4rem rgba(60, 30, 36, 0.18);
+  --flora-shadow-card: 0 1rem 2.4rem -1.6rem rgba(44, 43, 41, 0.32);
+
+  --flora-h1: clamp(2.6rem, 1.6rem + 4.4vw, 5.6rem);
+  --flora-h2: clamp(2.1rem, 1.5rem + 2.4vw, 3.6rem);
+  --flora-h3: clamp(1.4rem, 1.2rem + 0.8vw, 1.85rem);
+  --flora-lead: clamp(1.05rem, 0.98rem + 0.3vw, 1.2rem);
+}
+
+body.flora-page {
+  background: var(--flora-cream);
+  color: var(--flora-ink);
+  font-family: var(--flora-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+.flora-page ::selection {
+  background: var(--flora-blush);
+  color: var(--flora-rose-deep);
+}
+
+.flora-page :focus-visible {
+  outline: 2px solid var(--flora-rose-deep);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.flora-page .on-dark :focus-visible,
+.flora-page .on-rose :focus-visible {
+  outline-color: var(--flora-cream);
+}
+
+html {
+  scroll-padding-top: 6rem;
+  overflow-x: clip;
+  background: var(--flora-sage);
+}
+
+/* Układ */
+.f-wrap {
+  width: 100%;
+  max-width: calc(var(--flora-max) + var(--flora-gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--flora-gutter);
+}
+
+.f-section {
+  position: relative;
+  padding-block: clamp(4.5rem, 3rem + 6vw, 8.5rem);
+}
+
+/* Typografia */
+.f-h1,
+.f-h2,
+.f-h3 {
+  font-family: var(--flora-serif);
+  font-weight: 400;
+  color: inherit;
+  text-wrap: balance;
+  margin: 0;
+}
+
+.f-h1 {
+  font-size: var(--flora-h1);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+}
+
+.f-h2 {
+  font-size: var(--flora-h2);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+}
+
+.f-h3 {
+  font-size: var(--flora-h3);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.f-lead {
+  font-size: var(--flora-lead);
+  line-height: 1.6;
+  color: var(--flora-muted);
+  max-width: 34rem;
+  text-wrap: pretty;
+  margin: 0;
+}
+
+.on-dark .f-lead,
+.on-rose .f-lead {
+  color: var(--flora-on-dark-muted);
+}
+
+.on-rose .f-lead {
+  color: rgba(251, 246, 239, 0.82);
+}
+
+.f-name {
+  font-family: var(--flora-serif);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.f-price {
+  font-family: var(--flora-serif);
+  font-weight: 500;
+  font-variant-numeric: lining-nums;
+  white-space: nowrap;
+}
+
+/* Przyciski: pełne zaokrąglenie, strzałka w kole, jeden język hovera na całej stronie */
+.f-btn {
+  --btn-bg: var(--flora-rose);
+  --btn-fg: var(--flora-cream);
+  --btn-dot: var(--flora-cream);
+  --btn-dot-fg: var(--flora-rose);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-height: 3.35rem;
+  padding: 0.35rem 0.4rem 0.35rem 1.45rem;
+  border-radius: 999px;
+  border: 0;
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font: 600 1rem/1 var(--flora-sans);
+  letter-spacing: 0.005em;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.3s var(--flora-ease), color 0.3s var(--flora-ease), transform 0.3s var(--flora-ease);
+}
+
+.f-btn__dot {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  background: var(--btn-dot);
+  color: var(--btn-dot-fg);
+  flex: none;
+  transition: transform 0.45s var(--flora-ease);
+}
+
+.f-btn__dot svg {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.f-btn:hover {
+  --btn-bg: var(--flora-rose-deep);
+}
+
+.f-btn:hover .f-btn__dot {
+  transform: rotate(-45deg);
+}
+
+.f-btn:active {
+  transform: scale(0.98);
+}
+
+.f-btn--ghost {
+  --btn-bg: transparent;
+  --btn-fg: var(--flora-ink);
+  --btn-dot: var(--flora-ink);
+  --btn-dot-fg: var(--flora-cream);
+  box-shadow: inset 0 0 0 1.5px var(--flora-ink);
+}
+
+.f-btn--ghost:hover {
+  --btn-bg: var(--flora-ink);
+  --btn-fg: var(--flora-cream);
+  --btn-dot: var(--flora-cream);
+  --btn-dot-fg: var(--flora-ink);
+}
+
+.f-btn--cream {
+  --btn-bg: var(--flora-cream);
+  --btn-fg: var(--flora-ink);
+  --btn-dot: var(--flora-rose);
+  --btn-dot-fg: var(--flora-cream);
+}
+
+.f-btn--cream:hover {
+  --btn-bg: var(--flora-paper);
+}
+
+.f-btn--sm {
+  min-height: 2.8rem;
+  padding-left: 1.15rem;
+  font-size: 0.94rem;
+}
+
+.f-btn--sm .f-btn__dot {
+  width: 2.1rem;
+  height: 2.1rem;
+}
+
+.f-btn--block {
+  width: 100%;
+  justify-content: space-between;
+}
+
+/* Okrągły przycisk z samą ikoną */
+.f-round {
+  display: grid;
+  place-items: center;
+  width: 2.9rem;
+  height: 2.9rem;
+  border-radius: 50%;
+  border: 0;
+  background: var(--flora-paper);
+  color: var(--flora-ink);
+  cursor: pointer;
+  transition: background-color 0.3s var(--flora-ease), color 0.3s var(--flora-ease), transform 0.45s var(--flora-ease);
+}
+
+.f-round svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.f-round:hover {
+  background: var(--flora-rose);
+  color: var(--flora-cream);
+}
+
+/* Etykieta ceny na zdjęciu */
+.f-tag {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  padding: 0.5rem 0.85rem 0.55rem;
+  border-radius: 999px;
+  background: var(--flora-cream);
+  color: var(--flora-ink);
+  font: 500 0.82rem/1 var(--flora-sans);
+  box-shadow: 0 0.4rem 1rem -0.5rem rgba(44, 43, 41, 0.35);
+}
+
+.f-tag .f-price {
+  font-size: 1.12rem;
+  color: var(--flora-rose-deep);
+}
+
+/* Zdjęcie jak odbitka: zaokrąglone, z cieniem, opcjonalnie obrócone */
+.f-photo {
+  position: relative;
+  border-radius: var(--flora-r-card);
+  overflow: hidden;
+  background: var(--flora-sage-tint);
+  box-shadow: var(--flora-shadow-photo);
+}
+
+.f-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Ikony rysowane pod projekt */
+.f-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+}
+
+/* Gwiazdki oceny */
+.f-stars {
+  display: inline-flex;
+  gap: 0.12rem;
+  color: var(--flora-rose);
+}
+
+.f-stars svg {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flora-page *,
+  .flora-page *::before,
+  .flora-page *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

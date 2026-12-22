@@ -1,0 +1,185 @@
+---
+// Bukiet dnia: jedyne malinowe pole na stronie. Odbitka zdjęcia wychodzi ponad górną krawędź pola.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+import { noOrphans } from '@/utils/typography';
+import FloraIcon from './FloraIcon.astro';
+
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const { bouquetOfTheDay: day } = getContent(locale);
+const flowers = day.flowers.split(/,\s*|\s+(?:and|i)\s+/).filter(Boolean);
+---
+
+<section class="fday" id="bouquet-of-the-day">
+  <div class="f-wrap">
+    <div class="fday__plane on-rose">
+      <figure class="fday__print">
+        <div class="f-photo">
+          <img src={day.image.src} alt={day.image.alt} width="1122" height="1402" loading="lazy" />
+        </div>
+      </figure>
+
+      <div class="fday__body">
+        <h2 class="f-h2 fday__title">{noOrphans(day.title)}</h2>
+        <p class="f-lead">{noOrphans(day.description)}</p>
+
+        <ul class="fday__flowers">
+          {flowers.map((flower) => <li>{flower}</li>)}
+        </ul>
+
+        <div class="fday__buy">
+          <p class="fday__price f-price">{day.price}</p>
+          <p class="fday__until"><FloraIcon name="clock" />{day.availableUntil}</p>
+        </div>
+
+        <div class="fday__actions">
+          <a class="f-btn f-btn--cream" href={day.cta.href} data-day-order>
+            <span>{day.cta.label}</span>
+            <span class="f-btn__dot"><FloraIcon name="arrow" /></span>
+          </a>
+          <p class="fday__rule"><FloraIcon name="truck" />{t('flora.deliveryRule')}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .fday {
+    position: relative;
+    padding-block: clamp(4.5rem, 7vw, 6rem) clamp(2rem, 4vw, 3rem);
+  }
+
+  .fday__plane {
+    position: relative;
+    display: grid;
+    gap: 2rem;
+    padding: 0 clamp(1.4rem, 4vw, 4.5rem) clamp(2rem, 4vw, 4rem);
+    border-radius: var(--flora-r-plane);
+    background: var(--flora-rose);
+    color: var(--flora-cream);
+  }
+
+  .fday__print {
+    margin: -3.5rem auto 0;
+    width: min(78%, 22rem);
+    transform: rotate(-3deg);
+  }
+
+  /* Pointing at the print picks it up from the table: it straightens and lifts a little. */
+  .fday__print {
+    transition: translate 0.6s var(--flora-ease), rotate 0.6s var(--flora-ease);
+  }
+
+  .fday__print:hover {
+    translate: 0 -0.5rem;
+    rotate: 3deg;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fday__print {
+      transition: none;
+    }
+
+    .fday__print:hover {
+      translate: none;
+      rotate: none;
+    }
+  }
+
+  .fday__print .f-photo {
+    aspect-ratio: 4 / 5;
+    border: 0.45rem solid var(--flora-paper);
+    border-radius: 1.25rem;
+    box-shadow: 0 2rem 3rem -1.6rem rgba(40, 8, 20, 0.6);
+  }
+
+  .fday__body {
+    display: grid;
+    gap: 1.3rem;
+    align-content: center;
+  }
+
+  .fday__title {
+    max-width: 14ch;
+  }
+
+  .fday__flowers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .fday__flowers li {
+    padding: 0.45rem 0.85rem;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1px rgba(251, 246, 239, 0.4);
+    font-size: 0.9rem;
+  }
+
+  .fday__flowers li::first-letter {
+    text-transform: uppercase;
+  }
+
+  .fday__buy {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem 1.4rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid rgba(251, 246, 239, 0.28);
+  }
+
+  .fday__buy p {
+    margin: 0;
+  }
+
+  .fday__price {
+    font-size: clamp(2.6rem, 2rem + 2vw, 3.6rem);
+    line-height: 1;
+  }
+
+  .fday__until {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+
+  .fday__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+  }
+
+  .fday__rule {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    font-size: 0.9rem;
+    color: rgba(251, 246, 239, 0.85);
+  }
+
+  @media (min-width: 64rem) {
+    .fday__plane {
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+      gap: clamp(3rem, 6vw, 6rem);
+      padding-block: clamp(3rem, 5vw, 4.5rem);
+    }
+
+    .fday__print {
+      margin: -7rem 0 -2rem;
+      width: 100%;
+      max-width: 27rem;
+      justify-self: center;
+    }
+  }
+</style>

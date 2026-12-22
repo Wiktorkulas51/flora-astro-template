@@ -1,0 +1,45 @@
+{
+  "title": "What our customers in Szczecin say.",
+  "rating": {
+    "score": "4.9",
+    "label": "average from 212 reviews"
+  },
+  "items": [
+    {
+      "quote": "I ordered at noon for my mum's birthday and the bouquet was at her door before six. The flowers were fresher than anything I have bought in a supermarket.",
+      "author": "Marta K.",
+      "avatar": "/images/demo/avatars/review-01.webp",
+      "role": "Birthday bouquet, Pogodno"
+    },
+    {
+      "quote": "The composer helped me choose in two minutes. I told them my budget and the colour I wanted, and the bouquet was exactly what I pictured.",
+      "author": "Tomasz W.",
+      "avatar": "/images/demo/avatars/review-02.webp",
+      "role": "Love bouquet, Centre"
+    },
+    {
+      "quote": "When we lost a colleague, the studio helped us choose something quiet and sent a card with our words. Kind and calm from the first call.",
+      "author": "Agnieszka L.",
+      "avatar": "/images/demo/avatars/review-03.webp",
+      "role": "Sympathy arrangement, Stare Miasto"
+    },
+    {
+      "quote": "We have had a reception arrangement every two weeks for a year. Nobody in the office has to remember, and the flowers always look alive.",
+      "author": "Piotr D.",
+      "avatar": "/images/demo/avatars/review-04.webp",
+      "role": "Office subscription, Dąbie"
+    },
+    {
+      "quote": "The wedding arch was exactly the garden style we wanted. The florist came to see the venue first and nothing was left to chance.",
+      "author": "Ewa and Marek",
+      "avatar": "/images/demo/avatars/review-05.webp",
+      "role": "Wedding ceremony, Szczecin"
+    },
+    {
+      "quote": "Good prices, clear delivery times and a courier who calls before arriving. I order every month now.",
+      "author": "Julia S.",
+      "avatar": "/images/demo/avatars/review-06.webp",
+      "role": "Pink Mix bouquet, Niebuszewo"
+    }
+  ]
+}

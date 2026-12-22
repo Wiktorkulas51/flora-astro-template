@@ -1,0 +1,30 @@
+{
+  "seo": {
+    "title": "Contact and order",
+    "description": "Order flowers for today or ask about a wedding or an office subscription. Call, write or visit the studio on Jagiellońska Street in Szczecin."
+  },
+  "label": "Contact",
+  "heroImage": {
+    "alt": "Flower studio counter with fresh bouquets"
+  },
+  "contactCard": {
+    "title": "Talk to the studio directly",
+    "phone": "+48 91 421 77 35",
+    "email": "kontakt@florapracownia.pl",
+    "hours": "Monday to Friday, 8:00 AM to 7:00 PM. Saturday, 9:00 AM to 4:00 PM. Sunday, 10:00 AM to 2:00 PM.",
+    "address": "ul. Jagiellońska 41, 70-382 Szczecin"
+  },
+  "tagline": "Contact",
+  "title": "Tell us the occasion, day and address.",
+  "lead": "Order a bouquet, ask about a wedding or an office subscription. We confirm by phone or email within one working hour.",
+  "sections": [
+    {
+      "heading": "What to include",
+      "body": "The occasion, the delivery address, the day and the time window, and any colour or flower you like or want to avoid."
+    },
+    {
+      "heading": "What happens next",
+      "body": "We call or write back within one working hour to confirm the bouquet, the price and the delivery window. Payment is agreed before the courier leaves."
+    }
+  ]
+}

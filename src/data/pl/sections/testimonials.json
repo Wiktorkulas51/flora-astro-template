@@ -1,0 +1,45 @@
+{
+  "title": "Co mówią nasze klientki i klienci ze Szczecina.",
+  "rating": {
+    "score": "4,9",
+    "label": "średnio z 212 opinii"
+  },
+  "items": [
+    {
+      "quote": "Zamówiłam w południe na urodziny mamy, a bukiet był u niej w drzwiach przed osiemnastą. Kwiaty były świeższe niż te, które kupuję w markecie.",
+      "author": "Marta K.",
+      "avatar": "/images/demo/avatars/review-01.webp",
+      "role": "Bukiet urodzinowy, Pogodno"
+    },
+    {
+      "quote": "Skomponowanie bukietu zajęło mi dwie minuty. Podałam budżet i kolor, a bukiet był dokładnie taki, jak go sobie wyobrażałam.",
+      "author": "Tomasz W.",
+      "avatar": "/images/demo/avatars/review-02.webp",
+      "role": "Bukiet na miłość, Centrum"
+    },
+    {
+      "quote": "Kiedy straciliśmy koleżankę z pracy, pracownia pomogła nam wybrać coś spokojnego i wysłała kartkę z naszymi słowami. Ciepło i spokojnie od pierwszego telefonu.",
+      "author": "Agnieszka L.",
+      "avatar": "/images/demo/avatars/review-03.webp",
+      "role": "Kompozycja na kondolencje, Stare Miasto"
+    },
+    {
+      "quote": "Od roku mamy kompozycję w recepcji co dwa tygodnie. Nikt w biurze nie musi o tym pamiętać, a kwiaty zawsze wyglądają świeżo.",
+      "author": "Piotr D.",
+      "avatar": "/images/demo/avatars/review-04.webp",
+      "role": "Abonament dla biura, Dąbie"
+    },
+    {
+      "quote": "Łuk ślubny był dokładnie w takim ogrodowym stylu, jakiego chcieliśmy. Florystka najpierw obejrzała salę i nic nie zostawiła przypadkowi.",
+      "author": "Ewa i Marek",
+      "avatar": "/images/demo/avatars/review-05.webp",
+      "role": "Ślub kościelny, Szczecin"
+    },
+    {
+      "quote": "Dobre ceny, jasne godziny dostawy i kurier, który dzwoni, zanim dojedzie. Zamawiam już co miesiąc.",
+      "author": "Julia S.",
+      "avatar": "/images/demo/avatars/review-06.webp",
+      "role": "Bukiet Różowy mix, Niebuszewo"
+    }
+  ]
+}

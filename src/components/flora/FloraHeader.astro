@@ -1,0 +1,349 @@
+---
+// Nawigacja Flory: logo na środku, linki rozdzielone po obu stronach, okrągły przycisk zamówienia
+// po prawej. Pasek ma kolor tła strony, więc łączy się z hero; cień dostaje dopiero po przewinięciu.
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { currentRoute } from '@/i18n/routes';
+import { useTranslations } from '@/i18n/ui';
+import LanguageSwitcher from '@components/ui/molecules/Navbar/shared/LanguageSwitcher.astro';
+import FloraLogo from './FloraLogo.astro';
+import FloraIcon from './FloraIcon.astro';
+
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const { header, company } = getContent(locale);
+const phoneHref = `tel:${company.phone.replace(/\s+/g, '')}`;
+const half = Math.ceil(header.items.length / 2);
+const left = header.items.slice(0, half);
+const right = header.items.slice(half);
+const route = currentRoute(Astro.url);
+const path = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ''), '') || '/';
+const isActive = (href: string) => route?.id !== 'home' && href !== '/' && path.startsWith(href.replace(/^\/(en)?/, '/'));
+---
+
+<header class="fhead" data-fhead>
+  <div class="fhead__bar f-wrap">
+    <div class="fhead__start">
+    <button type="button" class="fhead__burger" data-navbar-toggle aria-expanded="false" aria-controls="site-nav-drawer" aria-label={header.aria.menuOpen}>
+      <FloraIcon name="menu" />
+    </button>
+
+    <nav class="fhead__nav fhead__nav--left" aria-label={header.aria.navMain}>
+      <ul>
+        {left.map((item) => (
+          <li class:list={['fhead__item', item.children && 'has-sub']}>
+            <a href={item.href} class:list={['fhead__link', isActive(item.href) && 'is-active']} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>
+            {item.children && (
+              <div class="fhead__sub">
+                <ul>
+                  {item.children.map((child) => (
+                    <li><a href={child.href}>{child.label}<FloraIcon name="arrow" /></a></li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
+    </div>
+
+    <FloraLogo class="fhead__logo" />
+
+    <div class="fhead__end">
+    <nav class="fhead__nav fhead__nav--right" aria-label={header.aria.navMain}>
+      <ul>
+        {right.map((item) => (
+          <li class="fhead__item">
+            <a href={item.href} class:list={['fhead__link', isActive(item.href) && 'is-active']} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="fhead__actions">
+      <div class="fhead__lang"><LanguageSwitcher /></div>
+      <a class="f-btn f-btn--sm fhead__cta" href={header.cta.href}>
+        <span>{header.cta.label}</span>
+        <span class="f-btn__dot"><FloraIcon name="arrow" /></span>
+      </a>
+      <a class="fhead__cta-round" href={phoneHref} aria-label={`${t('contact.callUs')}: ${company.phone}`}>
+        <FloraIcon name="phone" />
+      </a>
+    </div>
+    </div>
+  </div>
+  <p class="visually-hidden">{t('flora.deliveryRule')}</p>
+</header>
+
+<script>
+  // Cień paska dopiero po przewinięciu: na górze strony pasek ma być częścią hero.
+  const setup = () => {
+    const head = document.querySelector<HTMLElement>('[data-fhead]');
+    if (!head) return;
+    const update = () => head.classList.toggle('is-scrolled', window.scrollY > 12);
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+  };
+  setup();
+  document.addEventListener('astro:after-swap', setup);
+</script>
+
+<style>
+  .fhead {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    background: var(--flora-cream);
+    transition: box-shadow 0.4s var(--flora-ease);
+  }
+
+  .fhead.is-scrolled {
+    box-shadow: 0 1px 0 var(--flora-line), 0 0.8rem 1.6rem -1.4rem rgba(44, 43, 41, 0.35);
+  }
+
+  .fhead__bar {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 1rem;
+    min-height: 5rem;
+  }
+
+  .fhead__nav {
+    display: none;
+  }
+
+  .fhead__nav ul {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .fhead__start,
+  .fhead__end {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+  }
+
+  .fhead__end {
+    justify-content: flex-end;
+  }
+
+  .fhead__item {
+    position: relative;
+  }
+
+  .fhead__link {
+    position: relative;
+    display: inline-block;
+    padding: 0.7rem 0.85rem;
+    color: var(--flora-ink);
+    font: 500 0.98rem/1 var(--flora-sans);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  /* Podkreślenie jak łodyga: rośnie od środka */
+  .fhead__link::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    right: 50%;
+    bottom: 0.35rem;
+    height: 1.5px;
+    background: var(--flora-rose);
+    transition: left 0.45s var(--flora-ease), right 0.45s var(--flora-ease);
+  }
+
+  .fhead__link:hover::after,
+  .fhead__link.is-active::after,
+  .has-sub:focus-within > .fhead__link::after {
+    left: 0.85rem;
+    right: 0.85rem;
+  }
+
+  .fhead__sub {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 15rem;
+    padding-top: 0.5rem;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(0.4rem);
+    transition: opacity 0.3s var(--flora-ease), transform 0.4s var(--flora-ease), visibility 0s linear 0.4s;
+  }
+
+  .has-sub:hover .fhead__sub,
+  .has-sub:focus-within .fhead__sub {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition-delay: 0s;
+  }
+
+  .fhead__sub ul {
+    display: grid;
+    gap: 0.1rem;
+    padding: 0.5rem;
+    border-radius: var(--flora-r-card);
+    background: var(--flora-paper);
+    box-shadow: var(--flora-shadow-card);
+  }
+
+  .fhead__sub a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 0.85rem;
+    border-radius: var(--flora-r-small);
+    color: var(--flora-ink);
+    font: 500 0.95rem/1.2 var(--flora-sans);
+    text-decoration: none;
+    transition: background-color 0.3s var(--flora-ease), color 0.3s var(--flora-ease);
+  }
+
+  .fhead__sub a :global(svg) {
+    width: 1rem;
+    height: 1rem;
+    opacity: 0;
+    transform: translateX(-0.4rem);
+    transition: opacity 0.3s var(--flora-ease), transform 0.4s var(--flora-ease);
+  }
+
+  .fhead__sub a:hover {
+    background: var(--flora-blush);
+    color: var(--flora-rose-deep);
+  }
+
+  .fhead__sub a:hover :global(svg) {
+    opacity: 1;
+    transform: none;
+  }
+
+  .fhead__logo {
+    justify-self: center;
+  }
+
+  .fhead__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .fhead__lang,
+  .fhead__cta {
+    display: none;
+  }
+
+  .fhead__cta {
+    white-space: nowrap;
+  }
+
+  .fhead__burger,
+  .fhead__cta-round {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    border: 0;
+    cursor: pointer;
+  }
+
+  .fhead__burger {
+    background: var(--flora-paper);
+    color: var(--flora-ink);
+    box-shadow: inset 0 0 0 1px var(--flora-line);
+  }
+
+  .fhead__cta-round {
+    background: var(--flora-rose);
+    color: var(--flora-cream);
+  }
+
+  .fhead__burger :global(svg),
+  .fhead__cta-round :global(svg) {
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  @media (min-width: 64rem) {
+    .fhead__bar {
+      grid-template-columns: 1fr auto 1fr;
+      min-height: 5.6rem;
+    }
+
+    .fhead__burger,
+    .fhead__cta-round {
+      display: none;
+    }
+
+    .fhead__nav,
+    .fhead__lang,
+    .fhead__cta {
+      display: flex;
+    }
+
+    .fhead__start {
+      justify-content: flex-end;
+      padding-right: clamp(1rem, 2.5vw, 2.5rem);
+    }
+
+    .fhead__end {
+      justify-content: space-between;
+      gap: 1rem;
+      padding-left: clamp(1rem, 2.5vw, 2.5rem);
+    }
+  }
+
+  /* Between 1024 and 1280 px the right half holds two links, the language switcher and the CTA,
+     so it gets a wider column and a compact CTA; otherwise the button runs past the viewport. */
+  @media (min-width: 64rem) and (max-width: 79.99rem) {
+    .fhead__bar {
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.3fr);
+      gap: 0.5rem;
+    }
+
+    .fhead__link {
+      padding-inline: 0.55rem;
+      font-size: 0.94rem;
+    }
+
+    .fhead__start {
+      padding-right: 0.75rem;
+    }
+
+    .fhead__end {
+      gap: 0.5rem;
+      padding-left: 0.75rem;
+    }
+
+    .fhead__actions {
+      gap: 0.4rem;
+    }
+
+    .fhead__cta {
+      padding-right: 1.15rem;
+    }
+
+    .fhead__cta .f-btn__dot {
+      display: none;
+    }
+  }
+</style>

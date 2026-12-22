@@ -1,0 +1,353 @@
+---
+// Formularz Flory: zamówienie bukietu albo zapytanie ślubne. Bez checkboxa zgody: nad przyciskiem
+// stoi informacja o zgodzie i polityce prywatności. Bez endpointu niczego nie wysyła i mówi to wprost.
+// Wybór z „Skomponuj bukiet” trafia do pól okazji i bukietu (zdarzenie flora:pick i sessionStorage).
+import { getContent } from '@data';
+import { getLocale } from '@/i18n/config';
+import { useTranslations } from '@/i18n/ui';
+import FloraIcon from './FloraIcon.astro';
+
+interface Props {
+  kind?: 'order' | 'wedding';
+  idPrefix?: string;
+}
+
+const { kind = 'order', idPrefix = `flora-${kind}` } = Astro.props;
+const locale = getLocale(Astro);
+const t = useTranslations(locale);
+const { formMessages: m, composer, weddings } = getContent(locale);
+
+type Field = { name: string; label: string; type: string; required?: boolean; placeholder?: string; autoComplete?: string; rows?: number };
+const fields: Field[] = kind === 'wedding' ? weddings.form.fields : m.defaultFields;
+const inputs = fields.filter((field) => field.type !== 'textarea');
+const areas = fields.filter((field) => field.type === 'textarea');
+const submitLabel = kind === 'wedding' ? weddings.form.submitLabel : m.submitLabel;
+const id = (name: string) => `${idPrefix}-${name}`;
+const linkLabel = m.privacyLinkLabel;
+const cut = m.privacyNote.lastIndexOf(linkLabel);
+const before = cut >= 0 ? m.privacyNote.slice(0, cut) : `${m.privacyNote} `;
+const after = cut >= 0 ? m.privacyNote.slice(cut + linkLabel.length) : '.';
+---
+
+{/* data-astro-reload: otherwise ClientRouter POSTs the form before the validation handler can prevent it. */}
+<form
+  class:list={['fform', `fform--${kind}`]}
+  method="post"
+  action={m.endpoint || undefined}
+  novalidate
+  data-astro-reload
+  data-flora-form={kind}
+  data-endpoint={m.endpoint ?? ''}
+  data-msg-sending={m.submittingLabel}
+  data-msg-success={m.successMessage}
+  data-msg-error={m.errorMessage}
+  data-msg-network={m.networkError}
+  data-msg-demo={m.demoMessage ?? m.successMessage}
+  data-msg-required={t('flora.formRequired')}
+  data-msg-email={t('flora.formInvalidEmail')}
+>
+  <div class="fform__grid">
+    {inputs.map((field) => (
+      <div class="fform__field">
+        <label for={id(field.name)}>
+          {field.label}
+          {!field.required && <span class="fform__opt">{t('flora.formOptional')}</span>}
+        </label>
+        <input
+          id={id(field.name)}
+          name={field.name}
+          type={field.type as 'text' | 'email' | 'tel' | 'date' | 'number'}
+          placeholder={field.placeholder || undefined}
+          autocomplete={field.autoComplete}
+          required={field.required}
+          min={field.type === 'number' ? 1 : undefined}
+        />
+        <p class="fform__error" data-error-for={field.name}></p>
+      </div>
+    ))}
+
+    {kind === 'order' && m.serviceField && (
+      <>
+        <div class="fform__field">
+          <label for={id('occasion')}>{m.serviceField.label}</label>
+          <div class="fform__select">
+            <select id={id('occasion')} name={m.serviceField.name} data-pick-occasion>
+              <option value="">{m.serviceField.placeholder}</option>
+              {composer.occasionOptions.map((option) => <option value={option.id}>{option.label}</option>)}
+              <option value="other">{m.serviceField.otherOption}</option>
+            </select>
+            <FloraIcon name="arrow-down" />
+          </div>
+        </div>
+        <div class="fform__field fform__field--wide">
+          <label for={id('bouquet')}>{t('flora.bouquetField')}</label>
+          <div class="fform__select">
+            <select id={id('bouquet')} name="bouquet" data-pick-bouquet>
+              <option value="">{t('flora.bouquetNone')}</option>
+              {composer.bouquets.map((item) => <option value={item.id}>{item.name}, {item.price} {t('flora.currency')}</option>)}
+            </select>
+            <FloraIcon name="arrow-down" />
+          </div>
+        </div>
+      </>
+    )}
+
+    {areas.map((field) => (
+      <div class="fform__field fform__field--wide">
+        <label for={id(field.name)}>
+          {field.label}
+          {!field.required && <span class="fform__opt">{t('flora.formOptional')}</span>}
+        </label>
+        <textarea id={id(field.name)} name={field.name} rows={field.rows ?? 4} placeholder={field.placeholder} required={field.required}></textarea>
+        <p class="fform__error" data-error-for={field.name}></p>
+      </div>
+    ))}
+  </div>
+
+  <p class="fform__privacy">{before}<a href={m.privacyHref}>{linkLabel}</a>{after}</p>
+
+  <div class="fform__footer">
+    <button type="submit" class="f-btn" data-form-submit>
+      <span>{submitLabel}</span>
+      <span class="f-btn__dot"><FloraIcon name="arrow" /></span>
+    </button>
+    <p class="fform__status" role="status" aria-live="polite" data-form-status></p>
+  </div>
+</form>
+
+<script>
+  const validate = (form: HTMLFormElement) => {
+    let firstInvalid: HTMLElement | null = null;
+    form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input, textarea').forEach((field) => {
+      const error = form.querySelector<HTMLElement>(`[data-error-for="${field.name}"]`);
+      const empty = field.value.trim() === '';
+      const valid = field.required ? !empty && field.checkValidity() : empty || field.checkValidity();
+      field.setAttribute('aria-invalid', String(!valid));
+      if (error) error.textContent = valid ? '' : field.type === 'email' && !empty ? (form.dataset.msgEmail ?? '') : (form.dataset.msgRequired ?? '');
+      if (!valid && !firstInvalid) firstInvalid = field;
+    });
+    (firstInvalid as HTMLElement | null)?.focus();
+    return !firstInvalid;
+  };
+
+  document.addEventListener('submit', async (event) => {
+    const form = (event.target as HTMLElement).closest<HTMLFormElement>('[data-flora-form]');
+    if (!form) return;
+    event.preventDefault();
+    if (!validate(form)) return;
+
+    const status = form.querySelector<HTMLElement>('[data-form-status]');
+    const submit = form.querySelector<HTMLButtonElement>('[data-form-submit]');
+    const setStatus = (text: string, tone: 'info' | 'success' | 'error') => {
+      if (!status) return;
+      status.textContent = text;
+      status.dataset.tone = tone;
+    };
+
+    const endpoint = form.dataset.endpoint;
+    if (!endpoint) {
+      setStatus(form.dataset.msgDemo ?? '', 'info');
+      return;
+    }
+
+    submit?.setAttribute('disabled', '');
+    setStatus(form.dataset.msgSending ?? '', 'info');
+    try {
+      const response = await fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+      if (!response.ok) throw new Error(String(response.status));
+      form.reset();
+      setStatus(form.dataset.msgSuccess ?? '', 'success');
+    } catch (error) {
+      setStatus((error instanceof TypeError ? form.dataset.msgNetwork : form.dataset.msgError) ?? '', 'error');
+    } finally {
+      submit?.removeAttribute('disabled');
+    }
+  });
+
+  document.addEventListener('input', (event) => {
+    const field = event.target as HTMLInputElement;
+    if (!field.closest('[data-flora-form]') || field.getAttribute('aria-invalid') !== 'true') return;
+    if (field.checkValidity() && (!field.required || field.value.trim() !== '')) {
+      field.setAttribute('aria-invalid', 'false');
+      const error = field.form?.querySelector<HTMLElement>(`[data-error-for="${field.name}"]`);
+      if (error) error.textContent = '';
+    }
+  });
+
+  // Wybór z kompozytora: ustawia okazję i bukiet w każdym formularzu zamówienia na stronie.
+  type Pick = { occasion?: string; bouquet?: string };
+  const applyPick = (pick: Pick | null) => {
+    if (!pick) return;
+    document.querySelectorAll<HTMLSelectElement>('[data-pick-occasion]').forEach((select) => {
+      if (pick.occasion && select.querySelector(`option[value="${pick.occasion}"]`)) select.value = pick.occasion;
+    });
+    document.querySelectorAll<HTMLSelectElement>('[data-pick-bouquet]').forEach((select) => {
+      if (pick.bouquet && select.querySelector(`option[value="${pick.bouquet}"]`)) select.value = pick.bouquet;
+    });
+  };
+  const stored = () => {
+    try {
+      return JSON.parse(sessionStorage.getItem('flora-pick') ?? 'null') as Pick | null;
+    } catch {
+      return null;
+    }
+  };
+  document.addEventListener('flora:pick', (event) => applyPick((event as CustomEvent<Pick>).detail));
+  document.addEventListener('astro:page-load', () => applyPick(stored()));
+  applyPick(stored());
+</script>
+
+<style>
+  .fform {
+    display: grid;
+    gap: 1.4rem;
+  }
+
+  .fform__grid {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .fform__field {
+    display: grid;
+    gap: 0.45rem;
+    align-content: start;
+  }
+
+  .fform label {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font: 600 0.88rem/1.2 var(--flora-sans);
+    color: var(--flora-ink);
+  }
+
+  .fform__opt {
+    font-weight: 400;
+    color: var(--flora-muted);
+  }
+
+  .fform input,
+  .fform textarea,
+  .fform select {
+    width: 100%;
+    min-height: 3.1rem;
+    padding: 0.8rem 1rem;
+    border: 1px solid transparent;
+    border-radius: var(--flora-r-small);
+    background: var(--flora-cream);
+    color: var(--flora-ink);
+    font: 400 1rem/1.4 var(--flora-sans);
+    transition: border-color 0.3s var(--flora-ease), background-color 0.3s var(--flora-ease), box-shadow 0.3s var(--flora-ease);
+    appearance: none;
+  }
+
+  .fform textarea {
+    resize: vertical;
+    min-height: 7rem;
+  }
+
+  .fform input::placeholder,
+  .fform textarea::placeholder {
+    color: #9a948a;
+  }
+
+  .fform input:hover,
+  .fform textarea:hover,
+  .fform select:hover {
+    border-color: var(--flora-line);
+  }
+
+  .fform input:focus,
+  .fform textarea:focus,
+  .fform select:focus {
+    outline: none;
+    border-color: var(--flora-rose);
+    background: var(--flora-paper);
+    box-shadow: 0 0 0 4px var(--flora-blush);
+  }
+
+  .fform [aria-invalid='true'] {
+    border-color: var(--flora-rose-deep);
+    background: #fdf1f3;
+  }
+
+  .fform__select {
+    position: relative;
+  }
+
+  .fform__select select {
+    padding-right: 2.75rem;
+    cursor: pointer;
+  }
+
+  .fform__select :global(svg) {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    translate: 0 -50%;
+    width: 1rem;
+    height: 1rem;
+    pointer-events: none;
+    color: var(--flora-muted);
+  }
+
+  .fform__error {
+    margin: 0;
+    font-size: 0.82rem;
+    color: var(--flora-rose-deep);
+  }
+
+  .fform__error:empty {
+    display: none;
+  }
+
+  .fform__privacy {
+    margin: 0;
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: var(--flora-muted);
+  }
+
+  .fform__privacy a {
+    color: var(--flora-rose-deep);
+  }
+
+  .fform__footer {
+    display: grid;
+    gap: 0.9rem;
+    justify-items: start;
+  }
+
+  .fform__status {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.45;
+  }
+
+  .fform__status:empty {
+    display: none;
+  }
+
+  .fform__status[data-tone='info'] {
+    padding: 0.8rem 1rem;
+    border-radius: var(--flora-r-small);
+    background: var(--flora-sage-tint);
+    color: var(--flora-sage-deep);
+  }
+
+  .fform__status[data-tone='error'] {
+    color: var(--flora-rose-deep);
+  }
+
+  @media (min-width: 40rem) {
+    .fform__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.1rem 1rem;
+    }
+
+    .fform__field--wide {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

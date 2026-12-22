@@ -1,0 +1,18 @@
+{
+  "title": "From order to door, in three steps.",
+  "description": "You know the price and the delivery window before you pay. If something changes, we call you first.",
+  "steps": [
+    {
+      "title": "Choose",
+      "description": "Pick a bouquet or describe the occasion. We suggest three options that fit your budget."
+    },
+    {
+      "title": "Confirm",
+      "description": "We confirm the order by phone or email within one working hour and check the address."
+    },
+    {
+      "title": "Deliver",
+      "description": "The florist makes the bouquet and our courier brings it in the window you chose."
+    }
+  ]
+}

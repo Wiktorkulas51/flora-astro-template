@@ -1,0 +1,8 @@
+/* Flora: Spectral na nagłówki, Hanken Grotesk na treść, z pakietów, bez zapytań do sieci. */
+@import "@fontsource/spectral/latin-400.css";
+@import "@fontsource/spectral/latin-ext-400.css";
+@import "@fontsource/spectral/latin-500.css";
+@import "@fontsource/spectral/latin-ext-500.css";
+@import "@fontsource/spectral/latin-400-italic.css";
+@import "@fontsource/spectral/latin-ext-400-italic.css";
+@import "@fontsource-variable/hanken-grotesk";

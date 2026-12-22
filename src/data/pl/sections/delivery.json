@@ -1,0 +1,32 @@
+{
+  "title": "Dowozimy po całym Szczecinie, dziś",
+  "description": "Zamów do 14:00, a bukiet trafi do drzwi tego samego dnia, przed 18:00. Wybierz dzielnicę, by zobaczyć cenę i okno dostawy.",
+  "rule": "Zamów do 14:00, dostawa dziś do 18:00",
+  "zones": [
+    {
+      "id": "centre",
+      "name": "Centrum",
+      "districts": "Centrum, Śródmieście, Stare Miasto, Łasztownia, Nowe Miasto",
+      "price": "15 zł",
+      "window": "10:00 do 18:00"
+    },
+    {
+      "id": "west",
+      "name": "Zachód i północ",
+      "districts": "Pogodno, Turzyn, Niebuszewo, Gumieńce, Bukowo, Golęcin",
+      "price": "20 zł",
+      "window": "12:00 do 18:00"
+    },
+    {
+      "id": "east",
+      "name": "Wschód i Dąbie",
+      "districts": "Dąbie, Podjuchy, Płonia, Żelechowa, Zdroje, Prawobrzeże",
+      "price": "25 zł",
+      "window": "13:00 do 18:00"
+    }
+  ],
+  "cta": {
+    "label": "Zamów z dostawą",
+    "href": "/contact/"
+  }
+}

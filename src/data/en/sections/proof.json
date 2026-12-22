@@ -1,0 +1,14 @@
+{
+  "title": "Eight years of fresh flowers in Szczecin.",
+  "description": "We buy from growers twice a week, make every bouquet by hand and keep the delivery schedule we promise. The same florist handles your order from the first call to the handover.",
+  "image": {
+    "src": "/images/demo/florist.webp",
+    "alt": "Florist making a bouquet at the studio table",
+    "placeholder": "Photo, 4:5. The florist at work."
+  },
+  "stats": [
+    { "value": "1,200+", "label": "bouquets delivered in the last year" },
+    { "value": "2 PM", "label": "last order time for same-day delivery" },
+    { "value": "8 years", "label": "working with flowers in Szczecin" }
+  ]
+}

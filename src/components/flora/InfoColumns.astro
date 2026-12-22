@@ -1,0 +1,95 @@
+---
+// Krótkie bloki informacji podstron (np. „Jak wybrać”, „Dostawa”, „Bilecik”) w kolumnach
+// z cienką linią u góry, tak jak pakiety ślubne. Opcjonalnie z odbitką zdjęcia obok.
+import { noOrphans } from '@/utils/typography';
+
+interface Props {
+  sections: { heading: string; body: string }[];
+  title?: string;
+  photo?: { src: string; alt: string };
+}
+
+const { sections, title, photo } = Astro.props;
+---
+
+<section class:list={['f-section', 'finfo', photo && 'finfo--photo']}>
+  <div class="f-wrap finfo__grid">
+    {photo && (
+      <figure class="finfo__print">
+        <div class="f-photo"><img src={photo.src} alt={photo.alt} width="1122" height="1402" loading="lazy" /></div>
+      </figure>
+    )}
+    <div class="finfo__body">
+      {title && <h2 class="f-h2 finfo__title">{noOrphans(title)}</h2>}
+      <ul class="finfo__list">
+        {sections.map((item) => (
+          <li data-content-row>
+            <h3 class="f-h3">{noOrphans(item.heading)}</h3>
+            <p>{noOrphans(item.body)}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .finfo__grid {
+    display: grid;
+    gap: 3rem;
+  }
+
+  .finfo__title {
+    margin-bottom: 2rem;
+  }
+
+  .finfo__list {
+    display: grid;
+    gap: 2rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .finfo__list li {
+    display: grid;
+    gap: 0.7rem;
+    align-content: start;
+    padding-top: 1.3rem;
+    border-top: 1px solid var(--flora-ink);
+  }
+
+  .finfo__list p {
+    margin: 0;
+    line-height: 1.65;
+    color: var(--flora-muted);
+    max-width: 34rem;
+  }
+
+  .finfo__print {
+    margin: 0;
+    max-width: 24rem;
+    transform: rotate(-3deg);
+  }
+
+  .finfo__print .f-photo {
+    aspect-ratio: 4 / 5;
+    border: 0.4rem solid var(--flora-paper);
+    border-radius: 1.15rem;
+  }
+
+  @media (min-width: 48rem) {
+    .finfo:not(.finfo--photo) .finfo__list {
+      grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+      gap: 2.5rem 2rem;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .finfo--photo .finfo__grid {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+      gap: clamp(3rem, 7vw, 7rem);
+      align-items: center;
+    }
+  }
+</style>

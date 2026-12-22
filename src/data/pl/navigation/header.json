@@ -1,0 +1,26 @@
+{
+  "items": [
+    { "label": "Okazje", "href": "/occasions/", "children": [
+        { "label": "Urodziny", "href": "/occasions/birthday/" },
+        { "label": "Miłość i przeprosiny", "href": "/occasions/love/" },
+        { "label": "Kondolencje", "href": "/occasions/sympathy/" }
+      ]
+    },
+    { "label": "Śluby i wydarzenia", "href": "/weddings/" },
+    { "label": "O pracowni", "href": "/about/" },
+    { "label": "Kontakt", "href": "/contact/" }
+  ],
+  "cta": {
+    "label": "Zamów kwiaty",
+    "href": "/contact/",
+    "hoverLabel": "Dostawa tego samego dnia"
+  },
+  "aria": {
+    "menuOpen": "Otwórz menu nawigacji",
+    "menuClose": "Zamknij menu nawigacji",
+    "menuExpand": "Rozwiń podmenu",
+    "navMain": "Nawigacja główna",
+    "drawer": "Menu nawigacji",
+    "language": "Język"
+  }
+}
